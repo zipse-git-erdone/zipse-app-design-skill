@@ -1,6 +1,6 @@
 # Zipse App Design
 
-Create an interactive style guide for a Rewst App Builder app or a website. Start with the included Rewst design, match an existing app, or use a website or brand guide as your reference.
+Create one interactive Style Guide app for your company and reuse its design across Rewst apps and websites. Start with Rewst styling, an existing product or your own brand reference.
 
 [Install](#install) · [Try a first prompt](#try-a-first-prompt) · [Browse the skill](skills/zipse-app-design/)
 
@@ -17,6 +17,12 @@ Create an interactive style guide for a Rewst App Builder app or a website. Star
 - Choose **Icons** to search Lucide, preview different sizes and copy an SVG.
 - Open **Forms** to try the controls, then explore the table, modal and drawer.
 - Choose **Change brand** to prepare a request for your agent using a URL or brand brief. The preview itself never visits the URL or changes a live app.
+
+## One company, one guide
+
+The skill looks for your existing guide first. When you ask for a new Rewst guide, it defaults to a standalone app such as **Acme Style Guide**. Product apps can use the same styles without adding a guide page to each one.
+
+The guide shows how the design looks. **Customer Branding → App CSS** can supply the shared rules to signed-in viewers in apps with **Use customer branding** enabled. Editing the guide alone leaves other apps unchanged. Public views, share links and system pages need separate checks. See [how sharing works](skills/zipse-app-design/references/branding.md#one-stylesheet-across-rewst-apps).
 
 ## Install
 
@@ -41,9 +47,13 @@ On Windows, `~` means your user folder. If you installed the earlier `zipse-app-
 
 Invoke the skill in your agent and choose the prompt that fits your project.
 
+**Set up a company guide**
+
+> Find our existing company guide and stylesheet. If we have no guide, create a standalone Style Guide app in draft using our brand. Show where the shared styles live and how a second app could use them. Leave company branding and existing apps unchanged.
+
 **Start a new app**
 
-> Create a full style guide and one populated performer application screen for a music festival. Use the festival website I provide as the brand reference. Show me both themes locally before changing anything live.
+> Use our existing company guide to design a performer application screen for a music festival. Show me a populated example in both themes locally before changing anything live.
 
 **Document an existing app**
 
@@ -53,7 +63,7 @@ Invoke the skill in your agent and choose the prompt that fits your project.
 
 > Add a “Needs review” state to the existing guide and a sample application row. Reuse the current palette where possible. Check the result on desktop and mobile in both themes.
 
-Each independent project starts from a fresh copy of the template. Follow-up edits use that project’s guide. To work in a live Rewst app, your agent needs a configured connection and access to the intended app.
+Start a fresh guide for a different brand. Keep using the same guide for new apps under the same brand. To work in a live Rewst app, your agent needs a configured connection and access to the intended app.
 
 ## Included assets
 

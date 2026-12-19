@@ -64,7 +64,7 @@ Cover each component's applicable loading, empty, error, pending, success, valid
 
 Test the user's task from start to finish. Give controls clear names and visible keyboard focus. Keep important actions available without hover. For forms, preserve entered values after a recoverable error, explain the fix near the field, and prevent unintended duplicate submissions. Check that the result is visible and that users can return to where they were without losing their place.
 
-Mark guide-only examples honestly. Copied guide CSS is an app-local copy, not automatic cross-app sharing. Use a shared stylesheet/component only after confirming supported loading and persistence. A class in another app is not automatically available here.
+Mark guide-only examples honestly. For [cross-app styling](branding.md#one-stylesheet-across-rewst-apps), verify that the intended viewer loads the shared rules. A CSS class alone does not provide another app’s component markup or behavior.
 
 ## Branding and themes
 

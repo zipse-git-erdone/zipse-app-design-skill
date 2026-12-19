@@ -23,7 +23,7 @@ An advisory warning may leave the save intact; inspect its consequence. If a sug
 | Actually served | Intended revision/configuration observed at the real runtime URL |
 | Behavior verified | Requested interaction exercised there, including downstream effects |
 
-Report only observed states. Follow each setting's write semantics. A live stylesheet may change without a new page revision, while customer branding may still await app publication. Read back each independently. Do not publish just to fill this table. Unavailable checks remain unverified, neither passed nor automatically defective.
+Report only observed states. Follow each setting's write semantics. An organization’s [App CSS](branding.md#one-stylesheet-across-rewst-apps) reaches eligible viewers on reload. A change to an app’s Use customer branding setting or a new stable CSS asset version requires that app to be published. Read back each independently. Do not publish just to fill this table. Unavailable checks remain unverified, neither passed nor automatically defective.
 
 ## Inspect visual quality
 

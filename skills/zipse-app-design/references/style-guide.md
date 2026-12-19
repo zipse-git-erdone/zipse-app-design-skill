@@ -2,9 +2,16 @@
 
 A stylesheet controls appearance. A Style Guide shows the result on real components and tells the next editor where to change it. Create or update the guide when requested. A routine style edit can reuse a screen as its reference.
 
+## Choose the destination first
+
+- **Rewst company guide.** Confirm the organization, brand and intended viewers. Check supplied links and search accessible apps for an existing guide, including names such as Design System or Brand Library. Inspect likely matches and their style source. Reuse the approved guide. If several candidates fit, clarify which owns the design. Limited visibility is insufficient evidence that no guide exists.
+- **First guide for a brand.** When asked to build the guide in Rewst and none exists, create a separate app such as `Acme Style Guide` with the complete interactive guide as its home page. Use fictional examples. Keep the source apps and their navigation untouched. An existing guide page can remain in place until a move is requested. Preserve it during migration.
+- **Other requests.** For a requested page inside a product, reuse a suitable route or check that the requested path is free. For a website, follow the existing documentation structure. For a preview or read-only request, provide standalone local HTML. A routine product edit needs no new guide app or page.
+- **Access and scope.** Keep internal guides restricted to their intended audience. Verify access before sharing. If privacy cannot be established, keep the preview private and identify the gap. Keep publishing, company-wide CSS changes and connecting other apps within the user's request.
+
 ## Start from the full template
 
-Copy [the complete interactive guide](../assets/preview.html) into the working project or use its exact source as the import artifact. Preserve the bundled Rewst original. Start each independent design from it, even if a prior project used another brand. When refining an existing guide, keep that project’s customizations. Open the result in a browser. This self-contained file includes the full guide layout, both saved interaction scripts, embedded fonts and licenses, and a Rewst brand layer. Use targeted reads of named sections. Avoid sending the embedded fonts through the model. If another agent cannot access the asset, provide the actual HTML attachment. If it is missing, state that fidelity is unverified and request the file when needed.
+For the first guide for a brand, copy [the complete interactive guide](../assets/preview.html) into the working project or use its exact source for import. When refining a guide, preserve its customizations. Open the result in a browser. The self-contained template includes interaction scripts, embedded fonts and licenses, and the Rewst brand layer. Read named sections selectively to avoid loading encoded fonts into context. If another agent lacks the asset, provide the HTML attachment. If it is missing, report the gap before claiming fidelity.
 
 - Keep the breadcrumb and theme switch, hero and palette summary, four metric specimens, sticky jump bar, all 21 destinations, section order, and working examples. Retain the full range of tints, fills, inks, live values and contrast pairs. Keep buttons, form inputs, pickers, checkboxes, radio buttons, switches, slider, tables, pagination, pills, avatars, charts, loading states, portal shell, dialogs and drawers. Preserve the whole inventory even when the target app is small unless the user asks for a subset.
 - Preserve the Icons destination, size and usage samples, selection, copy action and keyboard fallback. The [icon source](../assets/icons.json) maps each name to an inline SVG. Use the Lucide name shown in the guide. Regenerate the examples from the licensed Lucide package when updating the catalog. Preserve the license in offline exports. Confirm named icons render on the published page because the App Builder catalog is a subset. Use the product’s own icons for an existing identity. Check selected, hover and keyboard focus in both themes. Keep the text label when it disambiguates meaning.
@@ -12,11 +19,7 @@ Copy [the complete interactive guide](../assets/preview.html) into the working p
 - For a new brand, edit a copy. Use the `skin` style block as the mapping example. Update the page title, brand labels and type specimens directly in the HTML. Map the real palette, typefaces, logo, shades and text pairs in both modes. Update the CSS export, source attribution and examples to match. Keep unrelated brand names out of the delivered default. Preserve the `original` style block, example hierarchy, and scripts where possible. Preserve font licenses. Standalone previews can keep the bundled fonts. When importing, use supported font loading for the target runtime.
 - In a Rewst app use current discovery for supported HTML, CSS, font and script owners. Verify both scripts, including the token painter and component interactions, survive translation. If the target cannot host the full guide, provide the complete standalone version and identify the specific limitation.
 
-## Choose the destination
 
-- Reuse the project's existing guide, component gallery, or documentation route first. For an explicitly requested in-app page, check for a route conflict, then use the requested path or an available path such as `/style-guide`. For a preview or read-only request, produce a separate local example with no live writes.
-- Match the intended audience. Keep an internal guide out of customer navigation. Hiding a link alone does not restrict access. Verify the actual page access and audience before exposing it. If the requested privacy cannot be established, provide the guide privately and say what remains unresolved. Do not change app-wide access to share a guide.
-- In Rewst, use current page authoring and access guidance. Inspect the **App Styles** palette button for shared CSS, then page styles and customer overrides. Keep publication within the request. For other sites, follow their existing build, route, and component conventions.
 
 ## Build from the product
 
@@ -24,7 +27,7 @@ Copy [the complete interactive guide](../assets/preview.html) into the working p
 2. **New design.** Build the first populated screen and the guide from the same brand roles and components. Let the brief determine the product layout. Retain the full guide as the reference for future additions.
 3. **Extend a design.** Reuse the closest established role and pattern. If a new color is needed, place it in the existing scale, define its purpose, text pair, states and dark counterpart, then compare it with adjacent colors in the guide and on the target screen. Add the example in the relevant section. Preserve unrelated styles.
 4. **Show meaningful choices.** Pair labeled color roles and type specimens with the actual text, surfaces, spacing, and controls they affect. Include one composed example and the relevant [component families and states](surfaces-and-states.md#style-guide-and-states). Show what each is for and where its style is defined. Mark proposals or missing patterns separately. Use fictional data and local interactions so examples cannot submit real actions.
-5. **Keep one source.** A guide should import or inherit the same styles as the app. Keep guide layout scoped. When only a snapshot is possible, label it with its source and how to refresh it. Do not imply that editing a snapshot updates the product.
+5. **Keep one source.** Connect the guide and the products to the [same company styles](branding.md#one-stylesheet-across-rewst-apps) where authorized. Keep guide layout and demos local. Make the guide's palette, typography and components read the effective roles. Replace template overrides that hide the shared values. Label snapshots with the source, version and refresh steps. Include the guide link and editable source in the handoff so the next project can reuse them.
 
 ## Let people adjust the design
 
@@ -36,7 +39,7 @@ For real Rewst Agent Chat, use the supported block with an existing active agent
 
 ## Prove the connection
 
-Compare the guide and a real consumer in the same state, viewport, and theme. Temporarily change a shared role in an isolated preview and confirm both respond while unrelated roles stay stable. Reset and verify the original returns. Check a local change stays local. Exercise relevant keyboard, mobile, and open states. For an applied change, reload both surfaces and verify persistence and working behavior. Report the guide link, editable source, and whether the result is a snapshot, preview, or applied change.
+When a consumer exists, compare the guide and a real product screen in the same state, viewport and theme. If only the guide exists, mark cross-app reuse unverified. Temporarily change a shared role in an isolated preview and confirm both respond while unrelated roles stay stable. Reset and verify the original returns. Check a local change stays local. Exercise relevant keyboard, mobile, and open states. For an applied change, reload both surfaces and verify persistence and working behavior. Report the guide link, editable source, and whether the result is a snapshot, preview, or applied change.
 
 ## Lucide for Rewst
 

@@ -1,6 +1,6 @@
 ---
 name: zipse-app-design
-description: Use for app and website styling, page layout, visual hierarchy, usability, UI and UX design, full interactive style guides, brand matching, typography, color palettes, and extending an existing theme. Also covers Rewst App Builder builds, imports, updates, wiring, and system pages.
+description: Use for app and website styling, page layout, visual hierarchy, usability, UI and UX design, company-wide stylesheets, standalone Style Guide apps, brand matching, typography, color palettes, and extending an existing theme. Also covers Rewst App Builder builds, imports, updates, wiring, and system pages.
 ---
 
 # Zipse App Design
@@ -33,13 +33,17 @@ At handoff, briefly identify the populated and open states inspected, one concre
 
 Follow the main task through action, feedback, recovery and return. Preserve working flows and check keyboard access. Extend the existing stylesheet, keeping reusable patterns together. For dropdowns, match the template’s inset arrow and check the longest label at phone width. Compare affected screens with their reference at the same viewport and state. Use the relevant [branding guidance](references/branding.md) for new or extended visual roles.
 
-**When making a style guide, start from the [full working template](assets/preview.html) and follow [Style Guide pages](references/style-guide.md).** Keep the full template layout, sticky section navigation, Light/Dark switch, color scales, controls, and interactions. For each new project or separate brand variation, make a fresh copy of the Rewst template. Apply the requested brand or existing product identity to that copy only. For follow-up edits, continue from the project’s own guide. Leave the bundled template and other projects unchanged. Keep one brand per guide with no preset menu. Keep the guide layout separate from the design of the actual app.
+### One company guide
+
+**In Rewst, default to one standalone Style Guide app per company and brand.** Before building or extending an app, look for its approved guide and [shared stylesheet](references/branding.md#one-stylesheet-across-rewst-apps). Reuse them across projects. Keep app-specific layout and exceptions local. A request to build or style one app does not authorize creating another app or changing the company brand.
+
+When asked to create a guide, follow the [guide workflow](references/style-guide.md). In Rewst, reuse the existing guide or create a dedicated app if missing. For websites, follow the project’s documentation structure. Make an in-app guide page only on request. For a preview, work locally. For a new identity, start from a clean copy of the [full Rewst template](assets/preview.html). Keep the layout, sticky navigation, Light/Dark switch, full color scales, icons, controls and interactions. Apply one brand per guide. Preserve the original template and other brands.
 
 ## Rewst App Builder
 
 1. **Confirm the target.** Read current operating/task guidance for the chosen MCP or frontend lane. Confirm authenticated organization and target app before writing. If the lane is unstated, use the one implied by the request and state it. Reuse discovery unless the target, revision, or contradictory evidence changes.
-2. **Preserve the source.** Read the actual HTML, app, and guide, including open states and working interactions. Keep an untouched source/export or saved revision. Edit the same app. State any missing reference evidence.
-3. **Use the correct style source.** Create a working stylesheet for a new custom design. Check the app stylesheet, page styles, and branding overrides for existing work. For imports, preserve the supplied artifact through supported translation and check saved fidelity before further wiring.
+2. **Preserve the source.** Read the actual HTML, app, and guide, including open states and working interactions. Keep an untouched source/export or saved revision. Edit the intended target. A reference app used to build a guide stays unchanged. State any missing reference evidence.
+3. **Use the correct style source.** Check company branding, shared CSS, App Styles and page rules. Reuse existing roles before adding local styles. For imports, preserve the supplied artifact through supported translation and check saved fidelity before further wiring.
 4. **Connect one slice.** Read [data and scope](references/data-and-scope.md) before changing data or actions. Inspect real fields, options, identities, and execution scope. Bind values into the approved UI’s existing slots and keep existing copy and structure. Add explanatory paragraphs or extra status rows only when the user asks for them. Keep required feedback compact in the component’s existing status area. Keep remaining demonstration behavior working and distinguish it from real results.
 5. **Verify the change.** Follow [verification](references/verification.md): inspect the full receipt, read back saved values, and exercise affected behavior on the actual served app. After live data loads, compare the affected component with the approved design and check that only the controls for that state are visible. For example, Retry should disappear once a list loads. Publication follows the request; it is not implied by this sequence.
 
