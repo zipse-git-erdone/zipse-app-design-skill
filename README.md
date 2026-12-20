@@ -6,13 +6,13 @@ Use `$zipse-app-design` when building or editing a Rewst app. The agent finds yo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.png">
-  <img src="docs/guide-light.png" alt="App Style Guide with Rewst branding showing the sun or moon button, brand palette, typography and four example dashboard cards.">
+  <img src="docs/guide-light.png" alt="App Style Guide with Rewst branding showing the sun and moon buttons, brand palette, typography and four example dashboard cards.">
 </picture>
 
 ## What happens in Rewst
 
 1. **Find the guide.** The agent checks the connected organization for an existing guide, including drafts and renamed apps.
-2. **Create it once.** If missing, the agent creates a standalone **App Style Guide** draft in App Builder. It starts with the Rewst palette, Poppins headings, Montserrat body text and IBM Plex Mono for code. The name stays the same when you change the brand. Use the moon or sun button in the sticky bar below the banner to switch modes. Explore 21 sections, including searchable icons, form fields, tables, dialogs and drawers.
+2. **Create it once.** If missing, the agent creates a standalone **App Style Guide** draft in App Builder. It starts with the Rewst palette, Poppins headings, Montserrat body text and IBM Plex Mono for code. The name stays the same when you change the brand. In the sticky bar below the banner, choose the sun for light mode or the moon for dark mode. Explore 21 sections, including searchable icons, form fields, tables, dialogs and drawers.
 3. **Use it for each app.** The agent reads the saved guide before styling a target. Give it a website or brand kit to reskin that same guide. Keep one reference across projects.
 
 Your agent needs Rewst App Builder access in the intended organization. The [package generator](skills/zipse-app-design/scripts/guide-package.mjs) uses Node.js and the bundled [interactive example](skills/zipse-app-design/assets/preview.html). Opening the HTML offline lets you inspect the example without creating an app.
