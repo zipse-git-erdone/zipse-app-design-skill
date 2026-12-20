@@ -35,14 +35,18 @@ test('the guide has a stable name and starts with the Rewst identity', () => {
 })
 
 test('the full-width guide keeps the switch beside the jump links under the banner', () => {
-  const bar = page.match(/<div class="sk-sticky-nav">([\s\S]+?)<\/div><\/div>/)[1]
+  const bar = page.match(/<div class="sk-sticky-nav">([\s\S]+?)<\/div>/)[1]
   assert.match(page, /<\/aside><\/section><div class="sk-sticky-nav">/)
   assert.ok(page.indexOf(bar) < page.indexOf('class="sk-kpis"'))
   const sections = Array.from(bar.matchAll(/href="#([^"]+)"/g), match => match[1])
   assert.deepEqual(sections, 'colour type icons metrics buttons forms checkboxes table cards alerts badges avatars progress loading skeletons charts tabs surfaces modal empty drawer'.split(' '))
   for (const id of sections) assert.equal(page.split(' id="' + id + '"').length, 2)
-  assert.match(bar, /<\/nav><div class="sk-seg"[^]+data-theme-set="light"[^]+data-theme-set="dark"/)
-  assert.equal((page.match(/data-theme-set=/g) || []).length, 2)
+  assert.equal((bar.match(/<button\b/g) || []).length, 1)
+  assert.match(bar, /<\/nav><button type="button" class="sk-theme-toggle" data-guide-theme aria-label="Switch to dark mode" title="Switch to dark mode"><svg/)
+  assert.equal((page.match(/ data-guide-theme\b/g) || []).length, 2)
+  assert.doesNotMatch(html, /data-theme-set/)
+  assert.ok(script.includes("dark ? 'Switch to light mode' : 'Switch to dark mode'"))
+  assert.match(pkg.sharedStylesheetCss, /\.sk-theme-toggle\s*\{[^}]*width: 44px;[^}]*height: 44px;/)
   assert.match(pkg.sharedStylesheetCss, /\.sk-sticky-nav\s*\{[^}]*position:\s*sticky/)
   assert.doesNotMatch(pkg.sharedStylesheetCss, /\.sk__inner\s*\{[^}]*max-width:\s*\d/)
 })
@@ -52,7 +56,7 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
     assert.ok(pkg.sharedStylesheetCss.includes(value), value)
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
-  for (const hook of ['__ngPaintTokens','ng-drawer','zi-query','change-brand','data-theme-set']) assert.ok(html.includes(hook), hook)
+  for (const hook of ['__ngPaintTokens','ng-drawer','zi-query','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
   assert.match(script, /window\.lucide\.icons/)
   assert.doesNotMatch(script, /save-css/)
   assert.doesNotThrow(() => new Function(script.split('</script>')[0]))
