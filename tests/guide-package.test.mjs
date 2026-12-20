@@ -73,3 +73,22 @@ test('Change brand uses the same supported dialog pattern in preview and App Bui
   assert.ok(script.includes("event.key === 'Escape'"))
   assert.doesNotMatch(script, /\.showModal\(/)
 })
+
+test('Charts uses two editable App Builder options with working data and no preview renderer', () => {
+  const charts = page.split('id="charts">')[1].split('</section>')[0]
+  const options = Array.from(charts.matchAll(/data-echarts-option='([^']+)'/g), m => JSON.parse(m[1]))
+  assert.equal(options.length, 2)
+  const [combo, donut] = options
+  assert.deepEqual(combo.series.map(s => s.type), ['bar', 'line'])
+  assert.ok(combo.series.every(s => s.data.length === combo.xAxis.data.length))
+  assert.equal(combo.tooltip.trigger, 'axis')
+  assert.equal(donut.series[0].type, 'pie')
+  assert.ok(donut.series[0].radius.length === 2)
+  assert.equal(donut.tooltip.trigger, 'item')
+  assert.equal(donut.series[0].data.reduce((sum, item) => sum + item.value, 0).toLocaleString('en-US'), donut.title.text)
+  assert.ok(options.every(o => o.legend && o.aria.enabled))
+  assert.doesNotMatch(charts, /<svg|<canvas|sk-donut|Plain SVG/)
+  assert.doesNotMatch(html, /echarts\.init\(|echarts\.min\.js|preview-charts/)
+  assert.match(script, /legendselectchanged/)
+  assert.match(source, /echarts\.min\.js/)
+})

@@ -16,6 +16,10 @@ When the user invokes this skill to build, extend or style a Rewst app, **find o
 3. Read back the selected guide's actual styles, components and behavior. Use them for the requested app and verify the result against the guide. Share the guide link or app ID and what you reused. A supplied brand reference updates the identity of that same guide when requested. Never reset a customized guide to the starter.
 4. Honor explicit limits such as read-only, offline, no new apps or target-only edits. Avoid creating guides for unrelated wiring or ordinary non-Rewst websites. If access, organization scope or an existing match is unclear, resolve that specific gap before creating anything. Publishing and shared organization settings require separate scope.
 
+**Use App Builder's supported components and bindings.** The organization guide supplies the visual design. Check current App Builder guidance for how each component works, including in demos. Reuse a supported implementation and style it to match the guide. If the guide contains an older visual mock, carry over its appearance and use the current platform mechanism. Preserve existing supported behavior. Flag any material gap before substituting a custom implementation.
+
+For **dashboards and charts**, read [the component checklist](references/data-and-scope.md#dashboard-and-component-checklist) and the connected App Builder charts guidance. Use native Apache ECharts (`data-echarts-option`) for new charts, including sample charts. Start from the guide’s **Charts** section. Never draw a data chart by hand with SVG, CSS or canvas. Check the saved option and exercise interactions on the served page.
+
 Keep small changes focused. Use the guide's relevant examples and check the affected states.
 
 ## Design and interaction

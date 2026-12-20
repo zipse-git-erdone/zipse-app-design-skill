@@ -10,6 +10,37 @@ Map visible fields to actual response paths. Check envelope, pagination, nulls, 
 
 Keep approved columns, density, icons and record openers. Use stable record identity across sorting, filtering, pagination and refresh. Fetch full detail when it needs fields absent from the row, with pending/error states. Derive paths, selectors and bindings from saved state and proved contracts; use supported adapters rather than historical schemas.
 
+## Dashboard and component checklist
+
+Confirm the current App Builder playbook and relevant component contract before writing markup. Read the organization's matching example and its saved configuration. Choose the supported implementation first, then apply the guide's typography, colors and spacing.
+
+| Component | Implementation and check |
+| --- | --- |
+| KPIs and progress | Bind the value, unit and denominator. Match the dataset, date range and filters. Clicking a metric should return the matching records if it offers drill-down. |
+| Tables and lists | Check the supported table or repeater and row actions. Keep the data binding, row identity, sorting, filtering and pagination together. Verify totals beyond the first page. |
+| Inputs, forms and actions | Use the supported controls, option sources and action bindings. Check validation, pending, success and failure with both keyboard and pointer. |
+| Charts | Start from the guide's **View ECharts option**. Keep data, axes, legend, tooltip, emphasis and colors in the option. Size the host explicitly and let App Builder initialize and resize it. |
+
+### Apache ECharts
+
+Read the connected **Tables, charts and filters** guidance for the active lane. Use a single editable `data-echarts-option` per chart. Keep the surrounding card and filters outside the plot. The offline preview's library and initialization are for the file only. Do not ship another ECharts script, call `init` in the app or substitute a drawing, even for a prototype. Decorative artwork and icons can still use SVG.
+
+For example, with a confirmed array of objects like `{"name":"Incidents","value":660}` at `CTX.metrics.byType`, use a sized host and a direct data binding.
+
+```html
+<div class="request-mix" data-echarts-option='{
+  "aria":{"enabled":true},
+  "tooltip":{"trigger":"item","formatter":"{b} · {c} ({d}%)"},
+  "legend":{"bottom":0},
+  "series":[{"type":"pie","radius":["45%","70%"],"center":["50%","42%"],
+             "data":"{{ CTX.metrics.byType }}"}]
+}'></div>
+```
+
+Set the host height in App Styles, for example `.request-mix { width: 100%; height: 292px; min-width: 0; }`. Use the guide's palette and check both themes. For a demo, substitute literal sample arrays and label the data. For a trend, use aligned category and numeric arrays, axis tooltips and explicit units. Bind verified paths directly in axis `data`, series `data` or `dataset.source`. Group records before charting. Keep any existing external legend, totals and keyboard-accessible filters in sync with that same series.
+
+Preserve an existing supported `data-chart-config` with its source, keys and presentation. An isolated `echartsOption` inside a source-less config can leave a blank chart. For an older guide with static diagrams, use the bundled Charts section as the implementation reference and the organization guide for styling. Update the saved guide itself only within scope.
+
 ## Wire existing metrics and charts
 
 For a data-only change, keep the existing card, chart or progress bar as the visual owner. Bind data through its existing value, series, labels or fill inputs. Preserve its markup, stylesheet, layout, renderer, units, scale, legend and interactions unless a proven data requirement needs an approved change. When the approved visual is drawn from sample values, use the same visual structure and update its data-dependent geometry. Show measured zero as zero. Keep missing data, an unverified denominator or unavailable history distinct from zero. If a value overflows or a chart cannot represent the result, surface the specific issue before changing the design.
