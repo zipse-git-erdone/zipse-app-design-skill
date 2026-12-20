@@ -4,20 +4,34 @@ import { test } from 'node:test'
 import { guidePackage } from '../skills/zipse-app-design/scripts/guide-package.mjs'
 
 const source = readFileSync(new URL('../skills/zipse-app-design/assets/preview.html', import.meta.url), 'utf8')
-const pkg = guidePackage('Example')
+const pkg = guidePackage()
 const html = pkg.pages[0].bodyHtml
 const [page, script] = html.split('<script>')
 
 test('one independent App Builder home page without customer dependencies', () => {
-  assert.equal(pkg.appName, 'Example Style Guide')
+  assert.equal(pkg.appName, 'App Style Guide')
+  assert.equal(pkg.pages[0].title, pkg.appName)
   assert.equal(pkg.pages.length, 1)
   assert.equal(pkg.pages[0].path, '/')
   assert.equal(pkg.appId, undefined)
   assert.equal(pkg.pages[0].pageId, undefined)
   assert.doesNotMatch(JSON.stringify(pkg), /localhost|127\.0\.0\.1|\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/i)
   assert.doesNotMatch(page, /href="(?!#)|<script|<style|id="save-css"/)
-  assert.throws(() => guidePackage('  '))
-  assert.throws(() => guidePackage('Example', source.replace('<style id="skin">', '')))
+  assert.throws(() => guidePackage({ source: source.replace('<style id="skin">', '') }))
+})
+
+test('the guide has a stable name and starts with the Rewst identity', () => {
+  assert.match(source, /<title>App Style Guide<\/title>/)
+  assert.match(page, /<h1>App <em>Style Guide<\/em><\/h1>/)
+  assert.match(page, /Rewst \/ Design system/)
+  assert.match(page, /aria-current="page">App Style Guide</)
+  const skin = source.split('<style id="skin">')[1].split('</style>')[0]
+  assert.ok(pkg.sharedStylesheetCss.includes(skin))
+  for (const role of ['primary:#00bbb4', 'secondary:#f9a100', 'tertiary:#504384']) {
+    assert.ok(skin.includes('--app-color-' + role + ';'), role)
+  }
+  assert.ok(skin.includes('--sk-font-heading:"Poppins"'))
+  assert.ok(skin.includes('--sk-font:"Montserrat"'))
 })
 
 test('the full-width guide keeps the switch beside the jump links under the banner', () => {

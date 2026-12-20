@@ -5,8 +5,9 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const template = new URL('../assets/preview.html', import.meta.url)
-export function guidePackage(org, source = readFileSync(template, 'utf8')) {
-  if (!org?.trim()) throw Error('Provide the confirmed organization name')
+const guideName = 'App Style Guide'
+
+export function guidePackage({ source = readFileSync(template, 'utf8') } = {}) {
   function between(start, end) {
     const parts = source.split(start)
     if (parts.length !== 2 || !parts[1].includes(end)) throw Error('Invalid guide at ' + start)
@@ -24,12 +25,12 @@ export function guidePackage(org, source = readFileSync(template, 'utf8')) {
   if (markup.includes('id="save-css"') || actions.includes("'save-css'")) throw Error('Check offline export')
   const bodyHtml = markup + '\n<script>\n' + scripts[0] + '\n;\n' + actions + '\n</script>'
   return {
-    appName: org.trim() + ' Style Guide',
+    appName: guideName,
     appDescription: 'Organization style guide and component library. Shared design reference for all apps.',
     sharedStylesheetCss: fonts + '\n' + css,
-    pages: [{ title: 'Style Guide', path: '/', bodyHtml }]
+    pages: [{ title: guideName, path: '/', bodyHtml }]
   }
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.stdout.write(JSON.stringify(guidePackage(process.argv[2])))
+  process.stdout.write(JSON.stringify(guidePackage()))
 }
