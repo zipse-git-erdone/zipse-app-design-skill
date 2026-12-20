@@ -1,27 +1,17 @@
 # Zipse App Design
 
-Use `$zipse-app-design` when building or editing a Rewst app. The agent finds your organization's Style Guide app, creates it if missing, then uses its styles, components and interactions for the work you asked for.
+Build Rewst apps that use one shared style guide and component library. The `zipse-app-design` skill finds your organization’s **App Style Guide** or creates it as a standalone Rewst App Builder draft. Each new app can use the same colors, typography, controls and interactions.
 
-[Install](#install) · [Try a first prompt](#try-a-first-prompt) · [Browse the skill](skills/zipse-app-design/)
+[Install](#install) · [Try a dashboard](#try-a-dashboard) · [Explore the guide](#explore-the-guide) · [Browse the skill](skills/zipse-app-design/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/guide-dark.png">
   <img src="docs/guide-light.png" alt="App Style Guide with Rewst branding showing the sun and moon buttons, brand palette, typography and four example dashboard cards.">
 </picture>
 
-## What happens in Rewst
-
-1. **Find the guide.** The agent checks the connected organization for an existing guide, including drafts and renamed apps.
-2. **Create it once.** If missing, the agent creates a standalone **App Style Guide** draft in App Builder. It starts with the Rewst palette, Poppins headings, Montserrat body text and IBM Plex Mono for code. The name stays the same when you change the brand. In the sticky bar below the banner, choose the sun for light mode or the moon for dark mode. Explore 21 sections, including searchable icons, form fields, tables, interactive Apache ECharts, dialogs and drawers.
-3. **Use it for each app.** The agent reads the saved guide before styling a target. Give it a website or brand kit to reskin that same guide. Keep one reference across projects.
-
-Your agent needs Rewst App Builder access in the intended organization. The [package generator](skills/zipse-app-design/scripts/guide-package.mjs) uses Node.js and the bundled [interactive example](skills/zipse-app-design/assets/preview.html). Open the HTML with its adjacent assets to inspect the example offline. In **Charts**, toggle a legend item or expand **View ECharts option** for reusable JSON. The [component checklist](skills/zipse-app-design/references/data-and-scope.md#dashboard-and-component-checklist) covers App Builder bindings and verification. Only the offline preview loads the bundled Apache ECharts 6.0.0 distribution ([license](skills/zipse-app-design/assets/echarts-6.0.0/LICENSE), [notice](skills/zipse-app-design/assets/echarts-6.0.0/NOTICE)). App Builder renders its own native charts.
-
-The skill reuses your guide each time you invoke it. Automatic updates across signed-in apps require [shared branding CSS and participating apps](skills/zipse-app-design/references/branding.md#one-stylesheet-across-rewst-apps). Publishing, changing shared settings and updating other apps are separate actions.
-
 ## Install
 
-Install the complete [`skills/zipse-app-design`](skills/zipse-app-design/) folder. Keep `SKILL.md`, `agents/`, `assets/`, `scripts/` and `references/` together.
+Connect your agent to Rewst App Builder in the organization you want to use. It needs access to find and read apps, plus permission to create or edit drafts for the build below. The bundled [guide generator](skills/zipse-app-design/scripts/guide-package.mjs) runs with Node.js and uses no extra npm packages.
 
 **Codex** — paste this into a chat with the skill installer available.
 
@@ -29,33 +19,49 @@ Install the complete [`skills/zipse-app-design`](skills/zipse-app-design/) folde
 $skill-installer install https://github.com/zipse-git-erdone/zipse-app-design-skill/tree/main/skills/zipse-app-design
 ```
 
-**Manual installation** — copy the folder to one of the locations below. Start a new conversation after installation.
+**Manual installation** — download or clone this repository and copy the complete [`skills/zipse-app-design`](skills/zipse-app-design/) folder to the matching location below. Start a new conversation after installation.
 
 | Agent | Personal install location | Invoke with |
 | --- | --- | --- |
 | [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/zipse-app-design/` | `$zipse-app-design` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/zipse-app-design/` | `/zipse-app-design` |
 
-On Windows, `~` means your user folder. If you installed the earlier `zipse-app-styling` version, move that folder outside your agent’s skills directory before installing this one. Keep any customized project guides.
+On Windows, `~` means your user folder. Keep `SKILL.md`, `agents/`, `assets/`, `scripts/` and `references/` together. If you installed the earlier `zipse-app-styling` version, move that folder outside your agent’s skills directory before installing this one.
 
-## Try a first prompt
+## Try a dashboard
 
-**Build an app**
+In a new chat, replace `[organization]` with your Rewst organization name. For Claude Code, begin with `/zipse-app-design`.
 
-> Use $zipse-app-design to build a performer application form in Rewst App Builder. Show me the form and the guide you used.
+> $zipse-app-design Build a service desk dashboard in Rewst App Builder for [organization]. Use sample data only. Show four KPIs, a daily ticket trend, a donut by priority and a searchable table. Use native ECharts. Let me filter the table from the donut and clear the filter without moving the page. Check both themes. Leave changes in draft and give me links to the dashboard and the guide you used.
 
-**Open the library**
+Expect two separate apps. The agent should reuse your existing guide, including its branding. If you have no guide, it creates one with Rewst styling. The dashboard is a separate draft built from that reference. On the next request, check that the agent uses the same guide again.
 
-> Use $zipse-app-design to show me our App Style Guide in Rewst.
+**To try the guide alone**, ask the agent to find or create your App Style Guide in App Builder and show you its draft or published link.
+
+## Explore the guide
+
+Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, searchable Lucide icons, form controls, tables, dialogs and drawers.
+
+In **Charts**, hover over a bar or donut slice for details. Toggle a category in the donut legend and watch the total change. Expand **View ECharts option** for reusable JSON. The [component checklist](skills/zipse-app-design/references/data-and-scope.md#dashboard-and-component-checklist) covers App Builder bindings and verification.
+
+**Preview offline** by opening [`assets/preview.html`](skills/zipse-app-design/assets/preview.html) from the downloaded skill with its adjacent assets intact. This preview runs locally and creates nothing in Rewst.
+
+## Customize and reuse
 
 **Change the brand**
 
-> Use $zipse-app-design to update our existing guide from the attached brand kit. Keep the component library and both themes. Leave the changes in draft.
+> $zipse-app-design Update our existing App Style Guide using the attached brand kit or website URL. Keep the component library and both themes. Show the changes in draft.
 
 **Extend an existing app**
 
-> Use $zipse-app-design to add a Needs review status to the guide and the applications table. Check it in both themes.
+> $zipse-app-design Add a Needs review status to our guide and applications table. Check the badge and filters in both themes.
+
+**Update the skill** by refreshing the installed folder from this repository. Your saved Rewst guide keeps its customizations. To bring a newer example into an older guide, ask the agent to update just that section and preserve your branding.
+
+The agent consults the guide each time you invoke the skill. To propagate styles automatically across participating signed-in apps, configure [shared branding CSS](skills/zipse-app-design/references/branding.md#one-stylesheet-across-rewst-apps). Publishing, changing organization settings and updating existing apps are separate actions.
 
 ## Included assets
 
-The [guide template](skills/zipse-app-design/assets/preview.html) embeds its fonts and their license notices. [Lucide license notices](skills/zipse-app-design/assets/LUCIDE-LICENSE.txt) accompany the icon assets. The starting palette and typography follow the [Rewst style guide](https://styleguide.rewst.io/).
+The [guide template](skills/zipse-app-design/assets/preview.html) embeds its fonts and license notices. [Lucide notices](skills/zipse-app-design/assets/LUCIDE-LICENSE.txt) accompany the icon assets. The starting palette and typography follow the [Rewst style guide](https://styleguide.rewst.io/).
+
+App Builder renders native ECharts. Only the offline preview loads the bundled Apache ECharts 6.0.0 distribution ([license](skills/zipse-app-design/assets/echarts-6.0.0/LICENSE), [notice](skills/zipse-app-design/assets/echarts-6.0.0/NOTICE)).

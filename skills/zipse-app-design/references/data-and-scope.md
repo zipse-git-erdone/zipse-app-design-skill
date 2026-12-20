@@ -39,6 +39,8 @@ For example, with a confirmed array of objects like `{"name":"Incidents","value"
 
 Set the host height in App Styles, for example `.request-mix { width: 100%; height: 292px; min-width: 0; }`. Use the guide's palette and check both themes. For a demo, substitute literal sample arrays and label the data. For a trend, use aligned category and numeric arrays, axis tooltips and explicit units. Bind verified paths directly in axis `data`, series `data` or `dataset.source`. Group records before charting. Keep any existing external legend, totals and keyboard-accessible filters in sync with that same series.
 
+Keep chart interactions in place. Use the native legend to show or hide series and categories. If a chart also filters a table, update the rows and page number without moving focus or scrolling to the table. Keep the same control available to clear the filter. Reserve scrolling for an explicit navigation action such as **View results**.
+
 Preserve an existing supported `data-chart-config` with its source, keys and presentation. An isolated `echartsOption` inside a source-less config can leave a blank chart. For an older guide with static diagrams, use the bundled Charts section as the implementation reference and the organization guide for styling. Update the saved guide itself only within scope.
 
 ## Wire existing metrics and charts
