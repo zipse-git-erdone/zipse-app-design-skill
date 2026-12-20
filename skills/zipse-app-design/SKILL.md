@@ -1,13 +1,22 @@
 ---
 name: zipse-app-design
-description: Use for app and website styling, page layout, visual hierarchy, usability, UI and UX design, company-wide stylesheets, standalone Style Guide apps, brand matching, typography, color palettes, and extending an existing theme. Also covers Rewst App Builder builds, imports, updates, wiring, and system pages.
+description: Use for Rewst App Builder design, styling, builds and edits. Find or create the organization's standalone Style Guide and component library, then apply its rules. Also use for web UI, layout, UX, branding, typography, palettes, imports, wiring and system pages.
 ---
 
 # Zipse App Design
 
 Start with what the user wants people to accomplish and what they want to preserve or change. Their brief, supplied references, and working product take precedence over the examples here. This skill is self-contained.
 
-**Scale the work to the change.** A drawer styling edit needs its reference and relevant served checks, not a new design system or a fresh audit of unchanged authorization. Customer-agent auditing is a separate requested task; its workflow is not included here.
+## Rewst design starts with the organization's guide
+
+When the user invokes this skill to build, extend or style a Rewst app, **find or create the guide first, then use it**. Follow [the App Builder procedure](references/style-guide.md) before designing the target.
+
+1. Confirm the Rewst environment and organization. Search existing apps and drafts for the organization's guide, including renamed guides. Inspect candidates. Reuse the approved standalone guide across projects and conversations.
+2. If the search is complete and no guide exists, create one dedicated **Organization Style Guide** draft in that organization from [the full template](assets/preview.html) using [the importer input generator](scripts/guide-package.mjs). Start with Rewst styling. This is part of normal Rewst design work. Preserve the full-width layout, sticky section bar with Light/Dark directly below the banner, component library and working examples. A local file, a page in the target, or a link to one product cannot substitute for the guide app.
+3. Read back the selected guide's actual styles, components and behavior. Use them for the requested app and verify the result against the guide. Share the guide link or app ID and what you reused. A supplied brand reference updates the identity of that same guide when requested. Never reset a customized guide to the starter.
+4. Honor explicit limits such as read-only, offline, no new apps or target-only edits. Avoid creating guides for unrelated wiring or ordinary non-Rewst websites. If access, organization scope or an existing match is unclear, resolve that specific gap before creating anything. Publishing and shared organization settings require separate scope.
+
+Keep small changes focused. Use the guide's relevant examples and check the affected states.
 
 ## Design and interaction
 
@@ -33,11 +42,9 @@ At handoff, briefly identify the populated and open states inspected, one concre
 
 Follow the main task through action, feedback, recovery and return. Preserve working flows and check keyboard access. Extend the existing stylesheet, keeping reusable patterns together. For dropdowns, match the template’s inset arrow and check the longest label at phone width. Compare affected screens with their reference at the same viewport and state. Use the relevant [branding guidance](references/branding.md) for new or extended visual roles.
 
-### One company guide
+### Websites
 
-**In Rewst, default to one standalone Style Guide app per company and brand.** Before building or extending an app, look for its approved guide and [shared stylesheet](references/branding.md#one-stylesheet-across-rewst-apps). Reuse them across projects. Keep app-specific layout and exceptions local. A request to build or style one app does not authorize creating another app or changing the company brand.
-
-When asked to create a guide, follow the [guide workflow](references/style-guide.md). In Rewst, reuse the existing guide or create a dedicated app if missing. For websites, follow the project’s documentation structure. Make an in-app guide page only on request. For a preview, work locally. For a new identity, start from a clean copy of the [full Rewst template](assets/preview.html). Keep the layout, sticky navigation, Light/Dark switch, full color scales, icons, controls and interactions. Apply one brand per guide. Preserve the original template and other brands.
+Follow the site's existing documentation structure and design system. If the website uses a Rewst company guide, read that guide. Create a local preview only when appropriate to the requested deliverable.
 
 ## Rewst App Builder
 

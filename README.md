@@ -1,6 +1,6 @@
 # Zipse App Design
 
-Create one interactive Style Guide app for your company and reuse its design across Rewst apps and websites. Start with Rewst styling, an existing product or your own brand reference.
+Use `$zipse-app-design` when building or editing a Rewst app. The agent finds your organization's Style Guide app, creates it if missing, then uses its styles, components and interactions for the work you asked for.
 
 [Install](#install) · [Try a first prompt](#try-a-first-prompt) · [Browse the skill](skills/zipse-app-design/)
 
@@ -9,24 +9,19 @@ Create one interactive Style Guide app for your company and reuse its design acr
   <img src="docs/guide-light.png" alt="Rewst style guide showing the theme switch, brand palette, typography and four example dashboard cards.">
 </picture>
 
-## Explore the guide
+## What happens in Rewst
 
-[Download the interactive preview](https://raw.githubusercontent.com/zipse-git-erdone/zipse-app-design-skill/main/skills/zipse-app-design/assets/preview.html) and open the saved HTML file in your browser. If you see source code, save the page as `preview.html`. The guide works offline with fictional data.
+1. **Find the guide.** The agent checks the connected organization for an existing guide, including drafts and renamed apps.
+2. **Create it once.** If missing, the agent creates a standalone **Organization Style Guide** draft in App Builder. It starts with Rewst colors and typography. Use the sticky bar below the banner to switch modes and explore 21 sections, including searchable icons, form fields, tables, dialogs and drawers.
+3. **Use it for each app.** The agent reads the saved guide before styling a target. Give it a website or brand kit to reskin that same guide. Keep one reference across projects.
 
-- Switch between **Light** and **Dark**. Compare color scales and text contrast in each mode.
-- Choose **Icons** to search Lucide, preview different sizes and copy an SVG.
-- Open **Forms** to try the controls, then explore the table, modal and drawer.
-- Choose **Change brand** to prepare a request for your agent using a URL or brand brief. The preview itself never visits the URL or changes a live app.
+Your agent needs Rewst App Builder access in the intended organization. The [package generator](skills/zipse-app-design/scripts/guide-package.mjs) uses Node.js and the bundled [interactive example](skills/zipse-app-design/assets/preview.html). Opening the HTML offline lets you inspect the example without creating an app.
 
-## One company, one guide
-
-The skill looks for your existing guide first. When you ask for a new Rewst guide, it defaults to a standalone app such as **Acme Style Guide**. Product apps can use the same styles without adding a guide page to each one.
-
-The guide shows how the design looks. **Customer Branding → App CSS** can supply the shared rules to signed-in viewers in apps with **Use customer branding** enabled. Editing the guide alone leaves other apps unchanged. Public views, share links and system pages need separate checks. See [how sharing works](skills/zipse-app-design/references/branding.md#one-stylesheet-across-rewst-apps).
+The skill reuses your guide each time you invoke it. Automatic updates across signed-in apps require [shared branding CSS and participating apps](skills/zipse-app-design/references/branding.md#one-stylesheet-across-rewst-apps). Publishing, changing shared settings and updating other apps are separate actions.
 
 ## Install
 
-Install the complete [`skills/zipse-app-design`](skills/zipse-app-design/) folder. Keep `SKILL.md`, `agents/`, `assets/` and `references/` together.
+Install the complete [`skills/zipse-app-design`](skills/zipse-app-design/) folder. Keep `SKILL.md`, `agents/`, `assets/`, `scripts/` and `references/` together.
 
 **Codex** — paste this into a chat with the skill installer available.
 
@@ -45,25 +40,21 @@ On Windows, `~` means your user folder. If you installed the earlier `zipse-app-
 
 ## Try a first prompt
 
-Invoke the skill in your agent and choose the prompt that fits your project.
+**Build an app**
 
-**Set up a company guide**
+> Use $zipse-app-design to build a performer application form in Rewst App Builder. Show me the form and the guide you used.
 
-> Find our existing company guide and stylesheet. If we have no guide, create a standalone Style Guide app in draft using our brand. Show where the shared styles live and how a second app could use them. Leave company branding and existing apps unchanged.
+**Open the library**
 
-**Start a new app**
+> Use $zipse-app-design to show me our Style Guide app in Rewst.
 
-> Use our existing company guide to design a performer application screen for a music festival. Show me a populated example in both themes locally before changing anything live.
+**Change the brand**
 
-**Document an existing app**
+> Use $zipse-app-design to update our existing guide from the attached brand kit. Keep the component library and both themes. Leave the changes in draft.
 
-> Build a style guide from this app’s existing typography, colors and components. Show which examples come from the app and which are suggestions. Leave the app unchanged.
+**Extend an existing app**
 
-**Extend a design**
-
-> Add a “Needs review” state to the existing guide and a sample application row. Reuse the current palette where possible. Check the result on desktop and mobile in both themes.
-
-Start a fresh guide for a different brand. Keep using the same guide for new apps under the same brand. To work in a live Rewst app, your agent needs a configured connection and access to the intended app.
+> Use $zipse-app-design to add a Needs review status to the guide and the applications table. Check it in both themes.
 
 ## Included assets
 

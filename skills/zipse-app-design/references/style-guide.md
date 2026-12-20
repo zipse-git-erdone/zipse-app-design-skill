@@ -1,25 +1,40 @@
-# Make the guide useful for the next change
-
-A stylesheet controls appearance. A Style Guide shows the result on real components and tells the next editor where to change it. Create or update the guide when requested. A routine style edit can reuse a screen as its reference.
+# One Style Guide app for the organization
 
 ## Choose the destination first
 
-- **Rewst company guide.** Confirm the organization, brand and intended viewers. Check supplied links and search accessible apps for an existing guide, including names such as Design System or Brand Library. Inspect likely matches and their style source. Reuse the approved guide. If several candidates fit, clarify which owns the design. Limited visibility is insufficient evidence that no guide exists.
-- **First guide for a brand.** When asked to build the guide in Rewst and none exists, create a separate app such as `Acme Style Guide` with the complete interactive guide as its home page. Use fictional examples. Keep the source apps and their navigation untouched. An existing guide page can remain in place until a move is requested. Preserve it during migration.
-- **Other requests.** For a requested page inside a product, reuse a suitable route or check that the requested path is free. For a website, follow the existing documentation structure. For a preview or read-only request, provide standalone local HTML. A routine product edit needs no new guide app or page.
-- **Access and scope.** Keep internal guides restricted to their intended audience. Verify access before sharing. If privacy cannot be established, keep the preview private and identify the gap. Keep publishing, company-wide CSS changes and connecting other apps within the user's request.
+Use this sequence for every Rewst design request, even “use this skill to build my app.” Keep the guide and the requested product as separate app IDs. For a request to show the guide itself, open the real guide in Rewst. No extra product is needed.
 
-## Start from the full template
+1. Read the connected Rewst operating and App Builder instructions. Confirm environment, authenticated organization and intended brand. Follow any supplied guide link or saved app ID and verify ownership. A reference from another organization can inform the design but must never become the destination.
+2. Check the full app list, including drafts and every page of results. Search for Style Guide, Design System, UI Kit, Component Library, the brand and the description “Shared design reference for all apps.” Inspect likely matches with `apps_get` and the guide page reader. Check the actual content, including the component examples, theme controls and design roles. A renamed app still counts. A list limited by permissions or a failed lookup does not establish absence.
+3. Reuse a matching guide, including a work-in-progress draft. If multiple guides could own the design, resolve which one applies. When a guide exists only inside a product, preserve its customizations and route while establishing the standalone guide from it within scope. Keep other brands separate when explicitly requested.
+4. If missing, follow the creation steps below. Recheck immediately before creating and after any timeout. Recover a partial import by its ID instead of creating another app. If authoring is unavailable, report the exact missing permission or capability. Never present an offline preview as an App Builder result.
 
-For the first guide for a brand, copy [the complete interactive guide](../assets/preview.html) into the working project or use its exact source for import. When refining a guide, preserve its customizations. Open the result in a browser. The self-contained template includes interaction scripts, embedded fonts and licenses, and the Rewst brand layer. Read named sections selectively to avoid loading encoded fonts into context. If another agent lacks the asset, provide the HTML attachment. If it is missing, report the gap before claiming fidelity.
+## Create the first guide in App Builder
 
-- Keep the breadcrumb and theme switch, hero and palette summary, four metric specimens, sticky jump bar, all 21 destinations, section order, and working examples. Retain the full range of tints, fills, inks, live values and contrast pairs. Keep buttons, form inputs, pickers, checkboxes, radio buttons, switches, slider, tables, pagination, pills, avatars, charts, loading states, portal shell, dialogs and drawers. Preserve the whole inventory even when the target app is small unless the user asks for a subset.
-- Preserve the Icons destination, size and usage samples, selection, copy action and keyboard fallback. The [icon source](../assets/icons.json) maps each name to an inline SVG. Use the Lucide name shown in the guide. Regenerate the examples from the licensed Lucide package when updating the catalog. Preserve the license in offline exports. Confirm named icons render on the published page because the App Builder catalog is a subset. Use the product’s own icons for an existing identity. Check selected, hover and keyboard focus in both themes. Keep the text label when it disambiguates meaning.
-- Rewst is the only included brand. The [official Rewst guide](https://styleguide.rewst.io/) supplies the brand. Keep each copy focused on one identity, without a brand selector. A website, supplied style guide or existing app replaces the brand layer, leaving the guide's layout and interaction coverage intact. Never replace the guide with the source website's navigation or a small demo.
-- For a new brand, edit a copy. Use the `skin` style block as the mapping example. Update the page title, brand labels and type specimens directly in the HTML. Map the real palette, typefaces, logo, shades and text pairs in both modes. Update the CSS export, source attribution and examples to match. Keep unrelated brand names out of the delivered default. Preserve the `original` style block, example hierarchy, and scripts where possible. Preserve font licenses. Standalone previews can keep the bundled fonts. When importing, use supported font loading for the target runtime.
-- In a Rewst app use current discovery for supported HTML, CSS, font and script owners. Verify both scripts, including the token painter and component interactions, survive translation. If the target cannot host the full guide, provide the complete standalone version and identify the specific limitation.
+The [full reference](../assets/preview.html) contains the guide layout, component markup, scripts, offline fonts and icon catalog. Use the saved structure verbatim. Do not hand-code an approximation. The organization needs no access to another tenant, server, customer app or source URL.
 
+1. Generate the new app input from the installed skill directory. The script reads the reference, extracts the runtime markup, stylesheet and page scripts, and prints JSON. It does not contact Rewst. Keep the object intact in tool code or a temporary file.
 
+   ```sh
+   node scripts/guide-package.mjs "Example Company" > guide-input.json
+   ```
+
+2. Substitute the confirmed organization name. Pass the parsed object to `apps_import_raw_surface_package` in the confirmed organization, with no existing app or page ID. The home route is `/`. Read the receipt and retain both IDs. For a user-supplied attachment, follow the connected tool's attachment transport. If Node is unavailable, use equivalent supported full-source transfer preserving all markup, scripts and styles. Never paste an abbreviated sample.
+3. Configure [Lucide](#lucide-for-rewst) on the guide using the complete external library list. The offline file embeds Lucide. The generated package uses the runtime library and font provider, and omits only the offline stylesheet download. Verify the actual font faces and icon search after loading.
+4. Read the full saved app and home page back. Compare the HTML, CSS and Page Script to the reference. Repair losses in place. Lint, check both themes and inspect the actual App Builder preview. Leave the guide in draft until publication is authorized. Check the saved stylesheet publication status and the served page after authorized publishing.
+5. Confirm a fresh lookup returns that app. Include its organization, name, app ID, link, revision and editable style source in the handoff. Preserve a project reference to the guide ID where the project keeps design references. Validate it on later runs.
+
+## Use the selected guide
+
+Read the current guide on every new task, including after initial creation. Check draft versus published state and use the approved version. Compare the actual heading, field, primary button, focus, status, spacing and relevant open state in both themes. Trace them to the owning role, class and script. Reuse those on the target. Preserve the target's tasks, content, navigation and data wiring. Keep specimen markup, demo scripts, sticky index and fictional data in the guide only.
+
+Use [shared styles](branding.md#one-stylesheet-across-rewst-apps) where configured. When apps have separate stylesheets, apply only the required roles and rules to the target and record the guide revision. Re-read and reconcile them on the next edit. Editing a guide never establishes automatic distribution on its own.
+
+## Keep the example intact
+
+- Keep the breadcrumb, banner with palette summary, then **one sticky row with scrollable section links and a fixed Light/Dark switch** before the metrics and instructions. Keep the full available width with responsive gutters. Verify the last link remains reachable, the switch stays visible on scroll and jump destinations clear the row.
+- Preserve all 21 destinations, including color scales, type, searchable icons, metric states, buttons, inputs, checkboxes, table, cards, alerts, badges, avatars, progress, loading, skeletons, charts, tabs, surfaces, modal, empty state and drawer. Check real interactions, live swatch values, keyboard close and both modes at wide and phone widths. Keep the examples fictional and local. No link to a specific consuming app.
+- Rewst is the initial identity. When asked to rebrand, inspect the website, brand kit or reference app. Update the same guide's identity, role mappings, type, labels, marks, shades and text pairings for both modes. Preserve structure, behaviors and unrelated customizations. The template's `skin` block illustrates branding. Use the saved stylesheet and current page in Rewst. Never reimport the starter over an existing guide.
 
 ## Build from the product
 
@@ -45,10 +60,10 @@ When a consumer exists, compare the guide and a real product screen in the same 
 
 Use Lucide for the bundled guide. The standalone guide embeds the full 0.562.0 browser library for offline search. Its 37 common choices are shortcuts. Preserve search, pagination, copy name, SVG output and license when reskinning. Test a symbol outside the shortcuts in both themes.
 
-Use native names for fixed app controls and local licensed exports for gaps. For a dynamic catalog in Rewst, use External libraries. Read apps_get and preserve all existing entries when calling apps_set_external_libraries. Add this entry only when the full library is needed and permitted. It loads on every app page after publication.
+Use native icons for fixed controls. For the live catalog check `app.externalLibraries`, read the full `apps_get` response and preserve existing entries. Merge this pinned entry with `apps_set_external_libraries` only when absent and allowed. Check the result on the served guide.
 
 ```json
 {"kind":"js","url":"https://cdn.jsdelivr.net/npm/lucide@0.562.0/dist/umd/lucide.min.js","integrity":"sha384-FmRlymRnpgjuKyAnwH4DftRjl+RqHOlfcw9k4xcpPyovclg/2RZRrvw7qe1koVCP"}
 ```
 
-For library-backed placeholders use data-lucide and invoke lucide.createIcons() from Page Script after mount. Repeat when adding new placeholders. Native data-icon uses a smaller catalog. Test the published app and keep meaningful labels if the library fails to load. The example portal uses native names and one official export. Its external library configuration was left unchanged.
+Keep the library scoped to the guide. Verify the catalog opens, searches and produces an SVG. If the library is unavailable, identify the loading issue and retain the labeled shortcuts.
