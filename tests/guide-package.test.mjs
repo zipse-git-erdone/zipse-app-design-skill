@@ -63,3 +63,13 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
   assert.doesNotMatch(script, /save-css/)
   assert.doesNotThrow(() => new Function(script.split('</script>')[0]))
 })
+
+test('Change brand uses the same supported dialog pattern in preview and App Builder', () => {
+  assert.doesNotMatch(page, /<dialog\b/)
+  assert.ok(page.includes('id="brand-layer" role="dialog" aria-modal="true" aria-hidden="true"'))
+  assert.ok(pkg.sharedStylesheetCss.includes('.app-dialog-layer[aria-hidden="true"]'))
+  assert.ok(pkg.sharedStylesheetCss.includes('#change-brand label{display:block;color:var(--ink)'))
+  assert.ok(script.includes('panel.open(brandButton)'))
+  assert.ok(script.includes("event.key === 'Escape'"))
+  assert.doesNotMatch(script, /\.showModal\(/)
+})
