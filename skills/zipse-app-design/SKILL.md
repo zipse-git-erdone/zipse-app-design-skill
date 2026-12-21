@@ -1,11 +1,20 @@
 ---
 name: zipse-app-design
-description: Use for Rewst App Builder design, styling, builds and edits. Find or create the organization's standalone Style Guide and component library, then apply its rules. Also use for web UI, layout, UX, branding, typography, palettes, imports, wiring and system pages.
+description: Use for Rewst App Builder design, styling, builds and edits. Find or create the organization's standalone Style Guide and component library, then reuse its working components. Also use for web UI, layout, UX, branding, typography, palettes, imports, wiring and system pages.
 ---
 
 # Zipse App Design
 
 Start with what the user wants people to accomplish and what they want to preserve or change. Their brief, supplied references, and working product take precedence over the examples here. This skill is self-contained.
+
+## Reuse working components by default
+
+Before building or changing a surface, find the closest working example for the same task in the selected guide. For Rewst, [find or create the guide](#rewst-design-starts-with-the-organizations-guide) first. Matching colors and fonts alone is insufficient.
+
+1. **Inspect the example in use.** Follow the interaction from its trigger through the relevant open states. For a drawer or dialog, open it and inspect the header, content groups, actions, scrolling, dismissal and focus return.
+2. **Start with the parts that fit.** Reuse the example’s markup, classes and interaction patterns. Map the app’s real fields and the actions permitted for the current user and record state into those components. Keep structured facts in labeled fields, free text in its own section and history in a separate sequence. Omit groups that have no relevant content.
+3. **Explain any gap.** Before adding custom UI, name the specific need the guide cannot meet and explain why. Build only the missing part.
+4. **Compare before finishing.** Compare the populated result with the example at normal size in the same viewport and state, including any open panel. Can someone identify the record or task, its state and the next available action without reading a paragraph? Fix anything that obscures them. If the guide or a rendered view is unavailable, say which one and what you could not verify.
 
 ## Rewst design starts with the organization's guide
 
@@ -16,7 +25,7 @@ When the user invokes this skill to build, extend or style a Rewst app, **find o
 3. Read back the selected guide's actual styles, components and behavior. Use them for the requested app and verify the result against the guide. Share the guide link or app ID and what you reused. A supplied brand reference updates the identity of that same guide when requested. Never reset a customized guide to the starter.
 4. Honor explicit limits such as read-only, offline, no new apps or target-only edits. Avoid creating guides for unrelated wiring or ordinary non-Rewst websites. If access, organization scope or an existing match is unclear, resolve that specific gap before creating anything. Publishing and shared organization settings require separate scope.
 
-**Use App Builder's supported components and bindings.** The organization guide supplies the visual design. Check current App Builder guidance for how each component works, including in demos. Reuse a supported implementation and style it to match the guide. If the guide contains an older visual mock, carry over its appearance and use the current platform mechanism. Preserve existing supported behavior. Flag any material gap before substituting a custom implementation.
+**Use App Builder's supported components and bindings.** Check current App Builder guidance for how each component works, including in demos. If a guide example is a static mock or uses an outdated mechanism, preserve its layout and implement the behavior with the supported platform component. Preserve existing supported behavior.
 
 For **dashboards and charts**, read [the component checklist](references/data-and-scope.md#dashboard-and-component-checklist) and the connected App Builder charts guidance. Use native Apache ECharts (`data-echarts-option`) for new charts, including sample charts. Start from the guide’s **Charts** section. Never draw a data chart by hand with SVG, CSS or canvas. Check the saved option and exercise interactions on the served page.
 
@@ -37,14 +46,14 @@ Write only what helps the visitor decide or act. Prefer precise labels, values, 
 For a new screen or substantial redesign, read [Visual hierarchy and use of space](references/surfaces-and-states.md#visual-hierarchy-and-use-of-space) and [Inspect visual quality](references/verification.md#inspect-visual-quality). Apply them even when a stylesheet or complete guide already exists.
 
 1. **Plan the visitor’s path.** Name the first three things they should notice, in order, and what they can do next. Decide which work belongs together, what appears only after a selection, and what deserves its own destination. Use a reference to identify why the composition works. Carry those relationships into the current task. Leave behind unrelated features, branding and page structure.
-2. **Prove one populated view.** Before repeating a pattern or calling a single screen finished, inspect a normal-size render with realistic content. Scan only headings, values, statuses and controls. Can a first-time visitor recognize the context, compare what matters and find the next action? Open the main task. Check whether its controls sit near the information they act on and whether the user can return without losing context.
+2. **Prove one populated view.** Run the [component comparison](#reuse-working-components-by-default) before repeating a pattern. Open the main task. Check that controls sit near the information they act on and that users can return without losing context.
 3. **Revise from what you see.** Compare the actual first three reads with the plan. Fix competing emphasis, awkward gaps, buried actions and repeated destinations. Keep intentional breathing room. Do not invent widgets, metrics or navigation to fill space. Recheck the result at a narrow width and with fewer actions or less data when relevant. A passing workflow or matching palette proves only that part of the work.
 
 At handoff, briefly identify the populated and open states inspected, one concrete design observation and its outcome. If you could only inspect source, give a provisional critique and leave visual readiness unverified. Reserve a demo-ready design verdict for a rendered screen you have actually inspected. Keep small edits scoped to the affected region.
 
 ### Preserve and extend existing work
 
-Follow the main task through action, feedback, recovery and return. Preserve working flows and check keyboard access. Extend the existing stylesheet, keeping reusable patterns together. For dropdowns, match the template’s inset arrow and check the longest label at phone width. Compare affected screens with their reference at the same viewport and state. Use the relevant [branding guidance](references/branding.md) for new or extended visual roles.
+Follow the main task through action, feedback, recovery and return. Preserve working flows and check keyboard access. Extend the existing stylesheet, keeping reusable patterns together. For dropdowns, match the template’s inset arrow and check the longest label at phone width. Use the relevant [branding guidance](references/branding.md) for new or extended visual roles.
 
 ### Websites
 
@@ -68,4 +77,4 @@ Follow the site's existing documentation structure and design system. If the web
 
 ## Handoff
 
-Report what changed and was preserved, live/demo coverage, and observed saved, published, and served state with the URL or exact blocker. For design work, identify the stylesheet and reusable example, their scope, and any inferred brand choices. Separate pending checks from evidence. A platform defect needs an honest report, not stronger guidance or a removed feature.
+Report what changed and was preserved, live/demo coverage, and observed saved, published, and served state with the URL or exact blocker. For design work, name the guide example, stylesheet and components reused. Explain any custom UI and inferred brand choices. Separate pending checks from evidence. A platform defect needs an honest report, not stronger guidance or a removed feature.

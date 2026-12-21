@@ -26,7 +26,7 @@ The [full reference](../assets/preview.html) contains the guide layout, componen
 
 ## Use the selected guide
 
-Read the current guide on every new task, including after initial creation. Check draft versus published state and use the approved version. Compare the actual heading, field, primary button, focus, status, spacing and relevant open state in both themes. Trace them to the owning role, class and script. Reuse those on the target. Preserve the target's tasks, content, navigation and data wiring. Keep specimen markup, demo scripts, sticky index and fictional data in the guide only.
+Read the current guide on every new task, including after initial creation. Check draft versus published state and use the approved version. Compare the actual heading, field, primary button, focus, status, spacing and relevant open state in both themes. Reuse the working component’s markup, classes, style roles and interaction patterns. Preserve the target's tasks, content, navigation and data wiring. Leave the guide’s example wrappers, sticky index, fictional data and simulated actions behind.
 
 Use [shared styles](branding.md#one-stylesheet-across-rewst-apps) where configured. When apps have separate stylesheets, apply only the required roles and rules to the target and record the guide revision. Re-read and reconcile them on the next edit. Editing a guide never establishes automatic distribution on its own.
 
