@@ -28,15 +28,17 @@ The [full reference](../assets/preview.html) contains the guide layout, componen
 
 Show the guide as soon as it is available. Link directly to the version you inspected. A new draft needs a preview or editor link. A published runtime link may still display an older design. Use the actual link from Rewst or the open page. If you cannot verify one, give the organization, app name and ID and direct the user to **App Builder → Apps** to search for that name and open the home page in preview.
 
-For a new starter, adapt this short introduction to the actual guide and state.
+For a new starter without a chosen design, share the preview and ask the [setup question](../SKILL.md#rewst-design-starts-with-the-organizations-guide) in the same message. Offer attachments only if the chat supports them. A short introduction is enough.
 
-> I created **App Style Guide** as a draft in **[organization]**. Open it here — [insert verified preview link]. Try the sun and moon buttons and open a sample record to see the details. Should I keep this look, match an existing app, or use your website or brand kit?
+> I created **App Style Guide** as a draft in **[organization]**. Open the preview at [verified link] and try the sun and moon buttons. Do you already have a style guide you’d like me to match? Send a link, paste the path to your PDF or attach it here. Otherwise, say “keep Rewst.”
 
-If the direction is already clear, describe it and proceed. Preserve an existing product's identity for a scoped edit. A reference for one product does not grant permission to rebrand the shared guide. If an approved guide already exists, share its location and use it without repeating setup. Distinguish pending drafts from approved versions.
+If the user already supplied a reference, use it without asking again. If the organization has an approved guide, share its location and use it. Distinguish pending drafts from approved versions. Preserve an existing product's identity for a scoped edit. A reference for one product does not authorize rebranding the shared guide.
 
-In the starter, **Change brand** is at the top of the guide. Enter a website URL or describe the reference, choose **Copy request**, then paste it into the agent chat and attach any files. Users can also ask directly, including when the button is absent.
+A local file path goes directly in the agent chat. Check that you can read the file before asking the user to send it another way. If access fails, offer a shared link, a chat attachment or screenshots of the relevant pages. Never assume another computer can resolve a local path. Keep private paths and source documents out of the shared guide.
 
-> Use $zipse-app-design to update [guide name and link or ID] in [organization] using [website, existing app, screenshot or attached kit]. Preserve the layout, component behavior and both themes. Show me the updated draft before using it in other apps.
+For later changes, the user can ask directly or use **Change brand → Copy request** at the top of the starter. Paste the copied text into the agent chat and provide the reference there. The button only prepares the request.
+
+> Use $zipse-app-design to update [guide name and link or ID] in [organization] using [link, file path or attachment]. Preserve the layout, component behavior and both themes. Show me the updated draft before using it in other apps.
 
 Follow [the branding procedure](branding.md#turn-a-website-or-brand-kit-into-a-theme). Verify both themes, a populated component and its open state. Share the revised preview. If the user asked to review before proceeding, wait for their response. Use the same guide ID for the build. Where the project already stores design references, record the approved guide ID and revision there. On later tasks, resolve that ID in the correct organization and check the current approved version. If no reference was recorded, repeat discovery. Never depend on chat memory or assume a newer unapproved draft was chosen.
 

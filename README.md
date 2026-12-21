@@ -36,9 +36,15 @@ In a new conversation, replace `[organization]` with your Rewst organization nam
 
 The agent shares the guide’s name, organization and preview or published link. You can also find it under **App Builder → Apps** by searching for the name the agent gives you. A new guide starts as a standalone **App Style Guide** draft with Rewst branding. Existing guides keep their names and customizations.
 
-1. Open the guide, try both themes and open a sample record.
-2. Tell your agent to keep the look or give it a website, existing app, screenshot or brand kit. You can also select **Change brand** at the top of the starter, enter your reference and choose **Copy request**. Paste the request into your agent chat and attach any files. The button prepares the request. The agent applies it.
-3. Review the updated draft in that same guide. Once you choose the look, future conversations read the guide again. You can describe the app you need without repeating your styling instructions. If you already have an approved guide, skip straight to your app request.
+1. Open the preview, try both themes and open a sample record.
+2. When the agent asks what to match, **reply in the same chat**. Paste a website or app link, give it the path to your brand guide, attach a file if supported, or say **keep Rewst**.
+3. Review the updated draft in the same guide. Future conversations use that guide, so you only need to describe the app you want.
+
+**Have a PDF on your computer?** If your agent can read local files, paste a message like this into chat.
+
+> Use my brand guide at `C:\Users\Alex\Downloads\Brand Guide.pdf`. Show me the updated preview in both themes.
+
+You don’t need to upload the PDF to Rewst. If the agent can’t access your computer, attach the file in chat or share a link it can open. You can change the look later by asking directly or using **Change brand → Copy request** in the guide and pasting the request into chat.
 
 ## Try a dashboard
 
