@@ -5,21 +5,28 @@ description: Use for Rewst App Builder design, styling, builds and edits. Find o
 
 # Zipse App Design
 
-**The approved guide is the design source for this organization.** Read the current saved guide on every design task, including in a new conversation. Use the user's brief to decide what people need to do and the guide to decide how it looks and behaves. Follow explicit exceptions within their requested scope. Keep the existing product’s working flows. Never assume the bundled starter supersedes a customized guide.
+**Use the brief to decide what people need to do. Use the approved guide to decide how it looks and behaves.** Read the current saved guide on every design task, including in a new conversation. Respect explicit exceptions within their scope. Preserve working flows. Never replace a customized guide with the bundled starter.
 
 ## Reuse working components by default
 
-For Rewst, [find or create the guide](#rewst-design-starts-with-the-organizations-guide) first. Before writing markup, identify the closest working layout and the components for the task. Inspect their actual markup, styles and handlers, including open states. A matching palette, screenshot or class name alone does not establish reuse.
+For Rewst, [find or create the organization’s guide](#rewst-design-starts-with-the-organizations-guide) first. For other sites, use their own design system and closest working screen.
 
-**Keep the guide’s component geometry through delivery.** Preserve spacing, typography, grouping, control sizes and icon insets unless the user requests a change or a demonstrated accessibility or platform constraint requires it. Let long content scroll in its intended region. Never compress components just to fit more above the fold. Keep bound native controls and match their appearance and focus behavior.
+1. **Find the closest working example before writing markup.** Open it, including menus, dialogs or drawers involved in the task. Inspect its markup, styles and handlers from trigger through dismissal and focus return. In your first update after inspection, name the guide, examples and parts you’ll reuse. Matching colors and fonts alone is insufficient.
+2. **Keep the structure and behavior.** Start from the actual markup and classes. Trace required parent selectors, theme variables, bound controls and handlers. Preserve alignment, density, type, spacing, control sizes, icon insets and focus behavior. Let long content scroll in its intended region. Never shrink the design just to fit more above the fold.
+3. **Adapt the content.** Map real fields and permitted actions for the current user and state. Keep structured facts in labeled fields, free text in its own section and history in a separate sequence. Omit irrelevant groups, sample actions and fictional data from live workflows.
+4. **Combine approved parts when the task is new.** A drawer can serve a different purpose while keeping its placement, header, scroll region and dismissal behavior. Check other guide sections before adding UI. For a genuine gap, adapt only the missing part from the [bundled examples](assets/preview.html) to the approved design. Explain any custom UI or necessary accessibility or platform adjustment. If you cannot access the guide, report the blocker. Never silently substitute the starter.
 
-**Compose new layouts from existing parts.** If no single example fits, combine approved components. Preserve the page structure, alignment, density and interaction conventions that apply. For example, a drawer can hold any task while retaining its placement, header, scroll region and dismissal behavior. The sample data and workflow are illustrative.
+## Required design check
 
-1. **Identify the source.** In the first progress update after inspecting the guide, name the guide, the example or examples you selected and which parts you will reuse. Follow the interaction from its trigger through dismissal and focus return. For a small edit, limit this to the affected component.
-2. **Start with the parts that fit.** Reuse the example’s markup, classes and interaction patterns. Trace required parent selectors, theme variables and handlers. Keep them or adapt their scope to the target. Map the app’s real fields and the actions permitted for the current user and record state into those components. Keep structured facts in labeled fields, free text in its own section and history in a separate sequence. Omit groups that have no relevant content.
-3. **Explain any gap.** Check the guide’s other components before inventing a new one. For a missing pattern, consult the [bundled examples](assets/preview.html) and adapt only what’s missing to the approved design. Explain any remaining gap that requires custom UI. Never silently replace an inaccessible guide with the starter.
-4. **Compare before finishing.** After the final edit or export, compare each populated variant with the guide at normal size in the same viewport, theme and open state. Can someone recognize the task, see the record and its state when relevant, and find the next action without reading a paragraph? Fix anything that obscures them.
-5. **Check the final styles and behavior.** Inspect winning rules, inheritance, media queries and late overrides. Check spacing, type, padding, borders, line height and control insets in context. Remove unrequested overrides at their source. Where applicable, check cancel, reopen and an authorized sample save. Verify displayed values match submitted values. Report required differences and anything you could not check, including an unavailable guide or rendered view.
+Before repeating a pattern, render one instance with representative content and compare it with the working example. After the last change or export, compare the result with the reference at normal size, in the same viewport, theme and open state. For a small edit, check the affected area and its neighbors. For a new screen, plan what people should notice first, second and third before building. Compare that order with what actually draws the eye.
+
+- **Purpose.** Can people tell where they are, what needs attention and what they can do next? Keep the relevant state and action near the thing they affect.
+- **Readability.** Scan only headings, labels, values and actions. Can someone make the decision without reading a paragraph? Check long text, missing values and a narrow width. Keep essential information visible.
+- **Hierarchy.** Does the strongest emphasis belong to the most important decision? Check the whole screen for competing buttons, badges, chart colors and oversized headings. Check actual text contrast and font rendering in each supported theme.
+- **Use of space.** Does each group help someone decide, compare or act? Avoid redundant copy, unnecessary nested cards and filler metrics. Preserve deliberate breathing room and existing content outside the requested change.
+- **Consistency.** Would this belong beside the original component? Compare layout, typography, spacing and controls. Exercise the main action, feedback and return. For editable forms, check cancel, reopen and an authorized sample save. Verify displayed and submitted values agree.
+
+Fix mismatches at their source and inspect again. Check inherited styles, winning rules, media queries and late overrides when the result drifts. If the guide or render is unavailable, say exactly what you could not compare. Source inspection alone cannot establish visual readiness.
 
 ## Rewst design starts with the organization's guide
 
@@ -35,31 +42,13 @@ For Rewst builds and visual edits, follow [the guide procedure](references/style
 
 For **dashboards and charts**, read [the component checklist](references/data-and-scope.md#dashboard-and-component-checklist) and the connected App Builder charts guidance. Use native Apache ECharts (`data-echarts-option`) for new charts, including sample charts. Start from the guide’s **Charts** section. Never draw a data chart by hand with SVG, CSS or canvas. Check the saved option and exercise interactions on the served page.
 
-Keep small changes focused. Use the guide's relevant examples and check the affected states.
-
 ## Design and interaction
 
-For visual work, use the relevant parts of [surfaces and states](references/surfaces-and-states.md). For a brand, website reference, or reusable CSS, use [stylesheets and branding](references/branding.md).
-
-### Preserve identity and edit the copy
-
-Use the established product name, logo, colors, type, icon family and voice unless the user requests a change. Check the existing app and supplied assets first. A layout reference supplies relationships. Its brand and example content belong to that reference. Continue the existing icon family. Use Lucide for Rewst. Keep the full searchable Lucide catalog in standalone guides. Default to Lucide for new surfaces. Check the target icon picker or supported names first. Prefer native names and installed Lucide components. For offline guides or missing named glyphs use [official Lucide exports](assets/icons.json) with [license](assets/LUCIDE-LICENSE.txt). Avoid invented paths and mixed families. For dynamic catalogs see [External libraries](references/style-guide.md). Keep symbols consistent across navigation, actions and status. Name icon-only controls.
-
-Write only what helps the visitor decide or act. Prefer precise labels, values, status, consequences and recovery. Remove instructions that repeat the controls and implementation notes from customer screens. Keep necessary limits, safety notices and unsaved or simulated outcomes explicit.
-
-### Design the whole screen
-
-For a new screen or substantial redesign, read [Visual hierarchy and use of space](references/surfaces-and-states.md#visual-hierarchy-and-use-of-space) and [Inspect visual quality](references/verification.md#inspect-visual-quality). Apply them even when a stylesheet or complete guide already exists.
-
-1. **Plan the visitor’s path.** Name the first three things they should notice, in order, and what they can do next. Decide which work belongs together, what appears only after a selection, and what deserves its own destination. Use a reference to identify why the composition works. Carry those relationships into the current task. Leave behind unrelated features, branding and page structure.
-2. **Prove one populated view.** Run the [component comparison](#reuse-working-components-by-default) before repeating a pattern. Open the main task. Check that controls sit near the information they act on and that users can return without losing context.
-3. **Revise from what you see.** Compare the actual first three reads with the plan. Fix competing emphasis, awkward gaps, buried actions and repeated destinations. Keep intentional breathing room. Do not invent widgets, metrics or navigation to fill space. Recheck the result at a narrow width and with fewer actions or less data when relevant. A passing workflow or matching palette proves only that part of the work.
-
-At handoff, briefly identify the populated and open states inspected, one concrete design observation and its outcome. If you could only inspect source, give a provisional critique and leave visual readiness unverified. Reserve a demo-ready design verdict for a rendered screen you have actually inspected. Keep small edits scoped to the affected region.
-
-### Preserve and extend existing work
-
-Follow the main task through action, feedback, recovery and return. Preserve working flows and check keyboard access. Extend the existing stylesheet, keeping reusable patterns together. For dropdowns, match the template’s inset arrow and check the longest label at phone width. Use the relevant [branding guidance](references/branding.md) for new or extended visual roles.
+- For new screens and extensions, read [visual hierarchy and use of space](references/surfaces-and-states.md#visual-hierarchy-and-use-of-space) and [visual verification](references/verification.md#inspect-visual-quality). Group related work, reveal details on selection and preserve context on return. Keep keyboard access and important actions available without hover.
+- For a scoped edit, follow [the existing design](references/surfaces-and-states.md#establish-what-can-change). Preserve the product’s name, logo, colors, typography, voice and working flows unless the user requests a change. Borrow layout relationships without importing another brand. Keep necessary limits, safety notices and simulated outcomes explicit.
+- For a website reference, brand change or shared CSS, read [stylesheets and branding](references/branding.md). Extend [color and type roles](references/surfaces-and-states.md#color-relationships-and-typography) before introducing new ones. Check harmony across a populated screen separately from contrast. Keep status meanings consistent across themes.
+- Continue the established icon family. Default to Lucide for Rewst and new surfaces. Prefer supported native icons, then installed components or [official exports](assets/icons.json) with their [license](assets/LUCIDE-LICENSE.txt). Name icon-only controls. Preserve the guide’s [searchable catalog](references/style-guide.md#lucide-for-rewst). Check [dropdown insets](references/surfaces-and-states.md#dropdowns) with the longest label at phone width.
+- For [system pages](references/surfaces-and-states.md#system-pages), carry through the brand. Keep sign-in focused on access. Never show working app navigation or unresolved personal data in a sign-in or loading shell.
 
 ### Websites
 
@@ -71,7 +60,7 @@ Follow the site's existing documentation structure and design system. If the web
 2. **Preserve the source.** Read the actual HTML, app, and guide, including open states and working interactions. Keep an untouched source/export or saved revision. Edit the intended target. A reference app used to build a guide stays unchanged. State any missing reference evidence.
 3. **Use the correct style source.** Check company branding, shared CSS, App Styles and page rules. Reuse existing roles before adding local styles. For imports, preserve the supplied artifact through supported translation and check saved fidelity before further wiring.
 4. **Connect one slice.** Read [data and scope](references/data-and-scope.md) before changing data or actions. Inspect real fields, options, identities, and execution scope. Bind values into the approved UI’s existing slots and keep existing copy and structure. Add explanatory paragraphs or extra status rows only when the user asks for them. Keep required feedback compact in the component’s existing status area. Keep remaining demonstration behavior working and distinguish it from real results.
-5. **Verify the change.** Follow [verification](references/verification.md): inspect the full receipt, read back saved values, and exercise affected behavior on the actual served app. After live data loads, compare the affected component with the approved design and check that only the controls for that state are visible. For example, Retry should disappear once a list loads. Publication follows the request; it is not implied by this sequence.
+5. **Verify the change.** Follow [verification](references/verification.md). Inspect the full receipt, read back saved values and exercise affected behavior on the actual served app. After live data loads, compare the affected component with the approved design and check that only the controls for that state are visible. For example, Retry should disappear once a list loads. Publication follows the request; it is not implied by this sequence.
 
 ## Boundaries
 
@@ -83,4 +72,4 @@ Follow the site's existing documentation structure and design system. If the web
 
 ## Handoff
 
-Report what changed and was preserved, live/demo coverage, and observed saved, published, and served state with the URL or exact blocker. For design work, link the selected guide and name the components, actual classes or shared rules reused and what matched in the rendered comparison. Explain any intentional differences. Separate pending checks from evidence. A platform defect needs an honest report, not stronger guidance or a removed feature.
+Report what changed and was preserved, live/demo coverage, and observed saved, published, and served state with the URL or exact blocker. For design work, link the selected guide, name the components and actual classes or shared rules reused, and give one concrete observation from the populated or open state and its outcome. Explain intentional differences. Skip a checklist recital. Separate pending checks from evidence. A platform defect needs an honest report, not stronger guidance or a removed feature.

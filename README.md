@@ -48,6 +48,10 @@ Use this prompt after setup or start here and choose the look when the agent sho
 
 Expect two separate apps. The agent should reuse your existing guide, including its branding. If you have no guide, it creates one with Rewst styling. The dashboard is a separate draft built from that reference. On the next request, check that the agent uses the same guide again.
 
+**How to tell the agent used your guide**
+
+Before building, the agent should identify the working examples it will reuse. After building, it should describe a specific comparison with your guide or tell you what it couldn’t inspect. For example, open a record with a long name. Can you still see its status, reach the next action and return to the same filtered list? The [design check](skills/zipse-app-design/SKILL.md#required-design-check) applies even when the colors and fonts already match.
+
 ## Explore the guide
 
 Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, searchable Lucide icons, form controls, tables, dialogs and drawers.
