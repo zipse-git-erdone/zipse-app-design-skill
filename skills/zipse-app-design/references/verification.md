@@ -42,7 +42,7 @@ Use the actual served app, with matching viewports and normal-scale comparison t
 | Changed area | Check |
 | --- | --- |
 | Visual/component | Composition, hierarchy, neighboring behavior; relevant themes and responsive states |
-| Drawer/modal/menu | Open, close/reopen, keyboard and focus return, backdrop removal, underlying controls |
+| Drawer/modal/menu | Open, cancel and reopen, verify field values, save an authorized example and return. Escape closes the innermost open menu first. Check focus return, backdrop removal and underlying controls. |
 | Chart | Confirm the saved native option and served ECharts output. Hover or tap a value, test legend toggles and any drill-down, then check totals, theme switching and narrow widths. Apply and clear linked filters. Confirm the results change while the chart stays in view and keyboard focus stays on the control. Reload with dark mode selected and check labels and colors again after the data settles. For bound data, verify a refresh and empty state. |
 | Table/list | Correct identity after sort/filter/pagination/refresh; detail hydration, empty/error states |
 | Form/action | Validation, pending, real success/failure, external resource readback and refresh |

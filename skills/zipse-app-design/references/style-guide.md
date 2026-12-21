@@ -38,7 +38,7 @@ In the starter, **Change brand** is at the top of the guide. Enter a website URL
 
 > Use $zipse-app-design to update [guide name and link or ID] in [organization] using [website, existing app, screenshot or attached kit]. Preserve the layout, component behavior and both themes. Show me the updated draft before using it in other apps.
 
-Follow [the branding procedure](branding.md#turn-a-website-or-brand-kit-into-a-theme). Verify both themes, a populated component and its open state. Share the revised preview. If the user asked to review before proceeding, wait for their response. Retain the guide ID and chosen revision for the requested build.
+Follow [the branding procedure](branding.md#turn-a-website-or-brand-kit-into-a-theme). Verify both themes, a populated component and its open state. Share the revised preview. If the user asked to review before proceeding, wait for their response. Use the same guide ID for the build. Where the project already stores design references, record the approved guide ID and revision there. On later tasks, resolve that ID in the correct organization and check the current approved version. If no reference was recorded, repeat discovery. Never depend on chat memory or assume a newer unapproved draft was chosen.
 
 ## Use the selected guide
 
@@ -48,8 +48,11 @@ Use [shared styles](branding.md#one-stylesheet-across-rewst-apps) where configur
 
 ## Keep the example intact
 
+For brand variants of the same library, keep the layout, example content, component states and interactions aligned. Change only the requested brand roles and assets. Compare the same open component at the same width and theme in each variant. Preserve independent customer customizations unless the user requests a sync.
+
 - Keep the breadcrumb, banner with palette summary, then **one sticky row with scrollable section links and a fixed pair of sun and moon icon buttons** before the metrics and instructions. Show both icons at all times. The sun selects light mode and the moon selects dark mode. Highlight the active mode with aria-pressed and a contrasting fill. Use “Light mode” and “Dark mode” for tooltips and accessible labels only. Keep the example header in sync. Keep the full available width with responsive gutters. Verify the last link remains reachable, the switch stays visible on scroll and jump destinations clear the row.
 - Preserve all 21 destinations, including color scales, type, searchable icons, metric states, buttons, inputs, checkboxes, table, cards, alerts, badges, avatars, progress, loading, skeletons, charts, tabs, surfaces, modal, empty state and drawer. Check real interactions, live swatch values, keyboard close and both modes at wide and phone widths. Keep the examples fictional and local. No link to a specific consuming app.
+- Check each relevant component in use, including open and editing states. Compare its final layout to the selected guide. Keep sample actions local and adapt the content to the task.
 - Every new guide starts with Rewst branding (teal #00BBB4, orange #F9A100, purple #504384, Poppins headings, Montserrat body, IBM Plex Mono code). The bundled example defines the layout and interactions. Do not infer branding from the destination organization or an example product. Keep the guide name and app ID stable when changing the brand unless the user requests a rename. When asked to rebrand, inspect the website, brand kit or reference app. Update the same guide's identity, role mappings, type, labels, marks, shades and text pairings for both modes. Preserve structure, behaviors and unrelated customizations. The template's `skin` block illustrates branding. Use the saved stylesheet and current page in Rewst. Never reimport the starter over an existing guide.
 
 ## Build from the product

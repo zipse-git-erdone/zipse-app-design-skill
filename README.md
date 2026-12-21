@@ -38,7 +38,7 @@ The agent shares the guide’s name, organization and preview or published link.
 
 1. Open the guide, try both themes and open a sample record.
 2. Tell your agent to keep the look or give it a website, existing app, screenshot or brand kit. You can also select **Change brand** at the top of the starter, enter your reference and choose **Copy request**. Paste the request into your agent chat and attach any files. The button prepares the request. The agent applies it.
-3. Review the updated draft in that same guide. Future builds reuse it. If you already have an approved guide, skip straight to your app request.
+3. Review the updated draft in that same guide. Once you choose the look, future conversations read the guide again. You can describe the app you need without repeating your styling instructions. If you already have an approved guide, skip straight to your app request.
 
 ## Try a dashboard
 
@@ -51,6 +51,10 @@ Expect two separate apps. The agent should reuse your existing guide, including 
 ## Explore the guide
 
 Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, searchable Lucide icons, form controls, tables, dialogs and drawers.
+
+Open a drawer to see how the header, content, scrolling and controls work together. The example data and actions are simulated. Your app supplies its own content and permissions.
+
+For a new screen, the agent starts with the closest working component in your guide. It reuses the markup, layout and behavior, maps your fields and permitted actions, and checks the populated result against the original. If your guide lacks a pattern, the agent can use the bundled example for that part and explain any custom UI required.
 
 In **Charts**, hover over a bar or donut slice for details. Toggle a category in the donut legend and watch the total change. Expand **View ECharts option** for reusable JSON. The [component checklist](skills/zipse-app-design/references/data-and-scope.md#dashboard-and-component-checklist) covers App Builder bindings and verification.
 
