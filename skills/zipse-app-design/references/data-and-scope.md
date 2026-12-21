@@ -12,7 +12,7 @@ Keep approved columns, density, icons and record openers. Use stable record iden
 
 ## Dashboard and component checklist
 
-Confirm the current App Builder playbook and relevant component contract before writing markup. Read the organization's matching example and its saved configuration. Choose the supported implementation first, then apply the guide's typography, colors and spacing.
+Confirm the current App Builder playbook and relevant component contract before writing markup. Read the organization's matching example and its saved configuration. Start from the working example’s structure, classes and interactions. Preserve the parts that fit as you connect supported App Builder components and bindings.
 
 | Component | Implementation and check |
 | --- | --- |

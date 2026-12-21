@@ -24,9 +24,25 @@ The [full reference](../assets/preview.html) contains the guide layout, componen
 4. Read the full saved app and home page back. Compare the HTML, CSS and Page Script to the reference. Repair losses in place. Lint, check both themes and inspect the actual App Builder preview. Exercise **Change brand** in the served app. Check that the form starts hidden, opens with legible labels, updates its request as you type, then closes on Escape and returns focus. Preserve the supplied role="dialog" container. The runtime can drop native dialog tags even when present in saved HTML. Leave the guide in draft until publication is authorized. Check the saved stylesheet publication status and the served page after authorized publishing.
 5. Confirm a fresh lookup returns that app. Include its organization, name, app ID, link, revision and editable style source in the handoff. Preserve a project reference to the guide ID where the project keeps design references. Validate it on later runs.
 
+## First use and brand changes
+
+Show the guide as soon as it is available. Link directly to the version you inspected. A new draft needs a preview or editor link. A published runtime link may still display an older design. Use the actual link from Rewst or the open page. If you cannot verify one, give the organization, app name and ID and direct the user to **App Builder → Apps** to search for that name and open the home page in preview.
+
+For a new starter, adapt this short introduction to the actual guide and state.
+
+> I created **App Style Guide** as a draft in **[organization]**. Open it here — [insert verified preview link]. Try the sun and moon buttons and open a sample record to see the details. Should I keep this look, match an existing app, or use your website or brand kit?
+
+If the direction is already clear, describe it and proceed. Preserve an existing product's identity for a scoped edit. A reference for one product does not grant permission to rebrand the shared guide. If an approved guide already exists, share its location and use it without repeating setup. Distinguish pending drafts from approved versions.
+
+In the starter, **Change brand** is at the top of the guide. Enter a website URL or describe the reference, choose **Copy request**, then paste it into the agent chat and attach any files. Users can also ask directly, including when the button is absent.
+
+> Use $zipse-app-design to update [guide name and link or ID] in [organization] using [website, existing app, screenshot or attached kit]. Preserve the layout, component behavior and both themes. Show me the updated draft before using it in other apps.
+
+Follow [the branding procedure](branding.md#turn-a-website-or-brand-kit-into-a-theme). Verify both themes, a populated component and its open state. Share the revised preview. If the user asked to review before proceeding, wait for their response. Retain the guide ID and chosen revision for the requested build.
+
 ## Use the selected guide
 
-Read the current guide on every new task, including after initial creation. Check draft versus published state and use the approved version. Compare the actual heading, field, primary button, focus, status, spacing and relevant open state in both themes. Reuse the working component’s markup, classes, style roles and interaction patterns. Preserve the target's tasks, content, navigation and data wiring. Leave the guide’s example wrappers, sticky index, fictional data and simulated actions behind.
+Read the current guide on every new task, including after initial creation. Check draft versus published state and use the approved version. Compare the actual heading, field, primary button, focus, status, spacing and relevant open state in both themes. Reuse the working component’s markup, classes, style roles and interaction patterns. Preserve the target's tasks, content, navigation and data wiring. Inspect the active CSS and event handlers, including ancestor selectors, inherited variables and focus behavior. Preserve required wrappers or scope their rules to the target. Confirm the target actually supplies any referenced classes. Leave behind the guide’s navigation, demo-only wrappers, fictional data and simulated actions.
 
 Use [shared styles](branding.md#one-stylesheet-across-rewst-apps) where configured. When apps have separate stylesheets, apply only the required roles and rules to the target and record the guide revision. Re-read and reconcile them on the next edit. Editing a guide never establishes automatic distribution on its own.
 
