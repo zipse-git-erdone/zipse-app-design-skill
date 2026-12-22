@@ -36,7 +36,7 @@ If the user already supplied a reference, use it without asking again. If the or
 
 A local file path goes directly in the agent chat. Check that you can read the file before asking the user to send it another way. If access fails, offer a shared link, a chat attachment or screenshots of the relevant pages. Never assume another computer can resolve a local path. Keep private paths and source documents out of the shared guide.
 
-For later changes, the user can ask directly or use **Change brand → Copy request** at the top of the starter. Paste the copied text into the agent chat and provide the reference there. The button only prepares the request.
+For later changes, the user can ask directly or use **Change brand → Copy request** at the top of the starter. Paste the copied text into the agent chat and provide the reference there. The button only prepares the request. Keep **Need to use a file?** collapsed below the reference field on open. Expand it to show the Windows and Mac shortcuts for copying a path. Check that a pasted path with spaces reaches the request unchanged. No file upload is involved.
 
 > Use $zipse-app-design to update [guide name and link or ID] in [organization] using [link, file path or attachment]. Preserve the layout, component behavior and both themes. Show me the updated draft before using it in other apps.
 

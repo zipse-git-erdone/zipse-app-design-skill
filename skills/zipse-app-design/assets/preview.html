@@ -2121,6 +2121,22 @@ body{margin:0;background:var(--bg)}
 #change-brand input,#change-brand textarea{display:block;box-sizing:border-box;width:100%;font:inherit;color:var(--ink);background:var(--surface-2);padding:10px;border:1px solid var(--border-strong);border-radius:8px;margin:6px 0 14px}
 #change-brand a{color:var(--primary-ink)}
 #change-brand .guide-tools{justify-content:space-between}
+#change-brand{max-width:100%;min-width:0}
+#change-brand #new-brand,#change-brand #handoff{box-sizing:border-box;max-width:100%;min-width:0;font-weight:400}
+#change-brand #handoff{resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap}
+#change-brand #new-brand{margin-bottom:4px}
+#change-brand .file-help{font-size:13px;color:var(--ink-2);margin-bottom:16px}
+#change-brand .file-help summary{display:flex;align-items:center;gap:8px;width:fit-content;min-height:30px;list-style:none;cursor:pointer;font-weight:500}
+#change-brand .file-help summary::-webkit-details-marker{display:none}
+#change-brand .file-help summary::before{content:"";width:6px;height:6px;margin:0 2px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
+#change-brand .file-help[open] summary::before{transform:rotate(45deg) translateY(-2px)}
+#change-brand .file-help summary:hover,#change-brand .file-help[open] summary{color:var(--ink)}
+#change-brand .file-help summary:focus-visible{outline:2px solid var(--primary-ink);outline-offset:2px;border-radius:4px}
+#change-brand .file-help div{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:4px 0 0 18px}
+#change-brand .file-help span{grid-column:1/-1}
+#change-brand .file-help kbd{font:600 13px var(--sk-font);color:var(--ink)}
+#change-brand #feedback:empty{display:none}
+@media(max-width:480px){#change-brand{padding:16px}#change-brand h2{font-size:20px}#change-brand .file-help div{margin-left:0;column-gap:10px}}
 #change-brand #copy-request{background:var(--primary-fill);color:var(--ng-on-primary)}
 @media(max-width:640px){.sk-bar>.guide-tools{margin-inline-start:0}.guide-tools{gap:7px}.guide-tools button{padding:8px;font-size:12px}.sk .sk-hero h1{font-size:clamp(28px,8.4vw,40px)}.sk .sk-hero>*{min-width:0}.sk .sk-jump{overflow-x:auto;flex-wrap:nowrap}.sk .sk-jump a{flex-shrink:0}}
 
@@ -2238,11 +2254,15 @@ document.addEventListener('DOMContentLoaded', () => {
 </div></div></div><div class="sk-modal ng-drawer ng-portal-reference" id="ng-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="ng-drawer-title"><div class="sk-modal__panel ng-drawer__panel ng-user-drawer"><header class="ng-drawer__head dr-head"><div class="ng-drawer__top dr-top"><button class="btn ghost sm ng-drawer-close" type="button" data-drawer-close aria-label="Close ticket details" title="Close ticket details"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><span class="ng-drawer-kind">Ticket</span><button class="btn subtle teal sm ng-edit" type="button">Edit ticket</button></div><div class="ng-record-head dr-person"><span class="avatar av1 ticket-id-bubble ng-ticket-bubble">#1042</span><div class="ng-record-identity"><h3 id="ng-drawer-title" class="nm">VPN access request</h3><span class="ng-record-subtitle rl">Halo</span></div></div></header><div class="ng-drawer__body dr-body"><section class="ng-drawer-section"><div class="ng-drawer-section__head"><span>Ticket details</span></div><div class="ng-detail-grid"><div class="ng-detail-field ng-detail-field--wide"><span class="ng-detail-label">Summary</span><div class="ng-detail-value" id="ng-summary-value">VPN access request</div></div><div class="ng-detail-field"><span class="ng-detail-label">Status</span><div class="ng-detail-value"><span class="pill ng-ticket-status is-open"><span class="d"></span>Pending</span></div></div><div class="ng-detail-field"><span class="ng-detail-label">Priority</span><div class="ng-detail-value"><span class="pill ng-ticket-priority is-neutral" id="ng-priority-value">Normal</span></div></div></div><div id="ng-edit-form" class="ng-edit-form" hidden><label class="sk-label" for="ng-edit-summary">Summary</label><input class="sk-input" id="ng-edit-summary" value="VPN access request" data-model=""><label class="sk-label" for="ng-edit-priority">Priority</label><select class="sk-select" id="ng-edit-priority" data-model=""><option>Normal</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select><div class="ng-edit-actions"><button type="button" class="btn ghost sm" id="ng-edit-cancel">Cancel</button><button type="button" class="btn teal sm" id="ng-edit-save">Save changes</button></div></div></section><section class="ng-drawer-section"><div class="ng-drawer-section__head"><span>Request information</span></div><div class="ng-meta-list"><div class="ng-meta-row"><span class="ng-meta-key">Requester</span><span class="ng-meta-value">Jordan Lee</span></div><div class="ng-meta-row"><span class="ng-meta-key">Assigned to</span><span class="ng-meta-value">Alex Morgan</span></div><div class="ng-meta-row"><span class="ng-meta-key">Details</span><span class="ng-meta-value">Need access to the company VPN.</span></div></div></section><section class="ng-drawer-section"><div class="ng-drawer-section__head"><span>Conversation</span></div><div id="ng-conversation" class="ng-conversation-list"><div class="ng-conversation-row"><span class="ng-conversation-who">Jordan Lee · Today, 9:42 am</span><span class="ng-conversation-note">Please help with access.</span></div></div><div class="ng-drawer-reply"><label class="sk-label" for="ng-reply">Reply to this ticket</label><textarea class="sk-input" id="ng-reply" rows="3" data-model=""></textarea><div class="ng-edit-actions"><button class="btn teal sm" type="button" id="ng-reply-send">Send reply</button></div><p class="sk-help ng-drawer-status" id="ng-drawer-status" role="status" aria-live="polite"></p></div></section><div id="ng-confirm" class="ng-confirm" hidden><b>Confirm action?</b><p>This demonstration changes no ticket.</p><div class="sk-row"><button class="sk-btn sk-btn--secondary sk-btn--sm" type="button" id="ng-confirm-cancel">Cancel</button><button class="sk-btn sk-btn--primary sk-btn--sm" type="button" id="ng-confirm-ok">Confirm</button></div></div></div></div></div></section></div></main>
 <div class="app-dialog-layer" id="brand-layer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="tools-title"><div id="change-brand">
 <div class="guide-tools"><h2 id="tools-title">Change brand</h2><button type="button" id="close-tools">Close</button></div>
-<p>Use a website or brand kit to update this guide. Copy the request to your agent.</p>
-<label>Another website or brand reference<input type="text" id="new-brand" placeholder="Website URL or brand kit name" data-model=""></label>
+<p>Copy the request and paste it into your agent chat.</p>
+<label>Brand reference<input type="text" id="new-brand" placeholder="Website URL or file path" data-model=""></label>
+<details class="file-help"><summary>Need to use a file?</summary>
+<div><span>Select the file, copy its path, then paste it above.</span>
+<strong>Windows</strong><kbd>Ctrl + Shift + C</kbd>
+<strong>Mac</strong><kbd>Option + Command + C</kbd></div></details>
 <label>Request for your agent<textarea readonly id="handoff" rows="7" data-model=""></textarea></label>
 <div class="guide-tools"><button type="button" id="copy-request">Copy request</button><button id="save-css" type="button">Download current CSS</button></div>
-<p id="feedback" role="status"></p><small>This prepares a request. Only your agent can apply the changes.</small></div></div>
+<p id="feedback" role="status"></p></div></div>
 <script type="text/plain" id="font-licenses">inter
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 
@@ -3043,7 +3063,10 @@ function compose(){
   document.getElementById('feedback').textContent='';
 }
 document.getElementById('new-brand').oninput=compose;
-brandButton.onclick=()=>panel.open(brandButton);
+brandButton.onclick=()=>{
+  document.querySelector('#change-brand .file-help').open=false;
+  panel.open(brandButton);
+};
 document.getElementById('close-tools').onclick=()=>panel.close();
 document.getElementById('copy-request').onclick=async()=>{
   const field=document.getElementById('handoff');
