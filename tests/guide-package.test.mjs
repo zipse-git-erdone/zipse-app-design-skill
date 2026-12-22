@@ -59,7 +59,11 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
   for (const hook of ['__ngPaintTokens','ng-drawer','zi-query','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
-  assert.match(script, /window\.lucide\.icons/)
+  const catalog = JSON.parse(page.match(/<div id="zi-catalog" hidden>([\s\S]+?)<\/div>/)[1])
+  assert.equal(Object.keys(catalog.names).length, 1908)
+  for (const index of Object.values(catalog.names)) assert.ok(catalog.shapes[index]?.length)
+  assert.ok(pkg.sharedStylesheetCss.includes('Lucide Contributors'))
+  assert.doesNotMatch(script, /\blucide\.(icons|createElement)/)
   assert.doesNotMatch(script, /save-css/)
   assert.doesNotThrow(() => new Function(script.split('</script>')[0]))
 })

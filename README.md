@@ -1,6 +1,6 @@
 # Zipse App Design
 
-Build Rewst apps that use one shared style guide and component library. The `zipse-app-design` skill finds your organization’s **App Style Guide** or creates it as a standalone Rewst App Builder draft. Each new app can use the same colors, typography, controls and interactions.
+Build Rewst apps that use one shared style guide and component library. The `zipse-app-design` skill finds your organization’s **App Style Guide** or proposes creating it as a standalone Rewst App Builder draft. Each new app can use the same colors, typography, controls and interactions.
 
 [Install](#install) · [Set up your guide](#set-up-your-guide) · [Try a dashboard](#try-a-dashboard) · [Explore the guide](#explore-the-guide) · [Browse the skill](skills/zipse-app-design/)
 
@@ -11,7 +11,12 @@ Build Rewst apps that use one shared style guide and component library. The `zip
 
 ## Install
 
-Connect your agent to Rewst App Builder in the organization you want to use. It needs access to find and read apps, plus permission to create or edit drafts for the build below. The bundled [guide generator](skills/zipse-app-design/scripts/guide-package.mjs) runs with Node.js and uses no extra npm packages.
+Use the current Rewst App Builder with MCP support. Classic App Builder is unsupported. You can [preview the starter offline](#explore-the-guide) without a connection.
+
+1. In the target Rewst organization, open **Settings → AI Access → MCP tokens → Connect AI Tools**. Copy **Rewst MCP endpoint** for the full tool set. Use the URL shown, including any regional host or organization ID. The Slim endpoint has a different tool set.
+2. Add that URL as a remote MCP server in your agent. Use OAuth discovery where supported and sign in to Rewst. Follow your organization’s approved connection method if OAuth is unavailable. Keep tokens out of chat.
+3. Check access with your administrator. App discovery needs `apps:read`. Creating and editing drafts also needs `apps:write`. Only request `apps:publish` for publishing. Organization roles and individual tool requirements still apply.
+4. Install the skill below. The [guide generator](skills/zipse-app-design/scripts/guide-package.mjs) uses Node.js with no extra npm packages.
 
 **Codex** — paste this into a chat with the skill installer available.
 
@@ -32,13 +37,15 @@ On Windows, `~` means your user folder. Keep `SKILL.md`, `agents/`, `assets/`, `
 
 In a new conversation, replace `[organization]` with your Rewst organization name. In Claude Code, start with `/zipse-app-design`.
 
-> $zipse-app-design Find or create our App Style Guide in [organization]. Show me where to open it and let me review the design before building any other app.
+> $zipse-app-design Find our App Style Guide in [organization]. If there isn’t one, ask me about setup. Let me review the design before building any other app.
 
-The agent shares the guide’s name, organization and preview or published link. You can also find it under **App Builder → Apps** by searching for the name the agent gives you. A new guide starts as a standalone **App Style Guide** draft with Rewst branding. Existing guides keep their names and customizations.
+The agent checks your organization and looks for an existing guide, including renamed apps and drafts. It shares the preview or published link and preserves your customizations. If there is no guide, expect a question like this.
 
-1. Open the preview, try both themes and open a sample record.
-2. When the agent asks what to match, **reply in the same chat**. Paste a website or app link, give it the path to your brand guide, attach a file if supported, or say **keep Rewst**.
-3. Review the updated draft in the same guide. Future conversations use that guide, so you only need to describe the app you want.
+> May I create an App Style Guide draft in [organization]? Should I keep Rewst styling or match an existing design? Send a website, app link, file path or attachment.
+
+Reply in chat. You can ask to preview the Rewst starter first. For a custom look, review the proposed changes before the agent saves them. Open the preview, try both themes and inspect a sample record. Once you choose the design, future conversations use that guide.
+
+**What the agent can change.** Confirm the destination and intended draft change before writing. Publishing, organization-wide settings and external libraries need separate approval. Verification uses local examples and safe reads by default. Each real submission or workflow run needs its own explicit yes.
 
 **Have a PDF or stylesheet on your computer?** If your agent can read local files, paste a message like this into chat.
 
@@ -52,7 +59,7 @@ Use this prompt after setup or start here and choose the look when the agent sho
 
 > $zipse-app-design Build a service desk dashboard in Rewst App Builder for [organization]. Use sample data only. Show four KPIs, a daily ticket trend, a donut by priority and a searchable table. Use native ECharts. Let me filter the table from the donut and clear the filter without moving the page. Check both themes. Leave changes in draft and give me links to the dashboard and the guide you used.
 
-Expect two separate apps. The agent should reuse your existing guide, including its branding. If you have no guide, it creates one with Rewst styling. The dashboard is a separate draft built from that reference. On the next request, check that the agent uses the same guide again.
+Expect two separate apps. The agent should reuse your existing guide and its branding. If you have no guide, approve its creation and choose the design first. The dashboard is a separate draft built from that reference. On the next request, check that the agent uses the same guide again.
 
 **How to tell the agent used your guide**
 
@@ -61,6 +68,8 @@ Before building, the agent should identify the working examples it will reuse. A
 ## Explore the guide
 
 Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, searchable Lucide icons, form controls, tables, dialogs and drawers.
+
+Keep the layout and all 21 sections when changing brands. Swap the palette, type, spacing, logos, icon family and component treatments across examples and states, including hover, focus, disabled, loading, errors and open drawers. The Rewst starter includes the full local Lucide 0.562.0 catalog with 1,908 searchable names including aliases. It needs no external icon script. Your own approved icon set can replace it. Updating the skill leaves previously configured external libraries in existing guides unchanged.
 
 Open a drawer to see how the header, content, scrolling and controls work together. The example data and actions are simulated. Your app supplies its own content and permissions.
 
@@ -74,7 +83,7 @@ In **Charts**, hover over a bar or donut slice for details. Toggle a category in
 
 **Change the brand**
 
-> $zipse-app-design Update our existing App Style Guide using the attached brand kit or website URL. Keep the component library and both themes. Show the changes in draft.
+> $zipse-app-design Propose an update to our App Style Guide using the attached brand kit or website URL. Keep the component library and both themes. Show me the differences before saving.
 
 **Extend an existing app**
 

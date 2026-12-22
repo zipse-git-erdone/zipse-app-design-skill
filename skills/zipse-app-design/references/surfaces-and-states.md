@@ -22,7 +22,7 @@ Reuse actual classes, tokens, and interaction patterns. Match typography, spacin
 
 Judge the whole page at normal scale. Badges, announcements, shadows, and focus rings must not overpower the content. Numeric contrast alone is not a design verdict. Preserve keyboard usability, labels, and visible compact focus.
 
-For imports, use the supported import/translation path and let the platform derive adapters where supported. Do not replace polished HTML with a native template. Identify lost interactions from diagnostics and saved readback; repair through the same lane or report the unresolved translation defect. While an interaction remains unresolved, wire only independent slices that cannot affect it. A matching shell is not a faithful functional import.
+For a separately requested app import, inspect active behavior first. Branding references are never app imports. For approved imports, use the supported import/translation path and let the platform derive adapters where supported. Do not replace polished HTML with a native template. Identify lost interactions from diagnostics and saved readback; repair through the same lane or report the unresolved translation defect. While an interaction remains unresolved, wire only independent slices that cannot affect it. A matching shell is not a faithful functional import.
 
 ## Visual hierarchy and use of space
 
@@ -63,7 +63,7 @@ For a complete guide, retain the entire [working template](../assets/preview.htm
 
 Cover each component's applicable loading, empty, error, pending, success, validation, disabled, and responsive states. Check wrapping, overflow, table readability, and drawer width. Genuine disabled conditions are valid; unfinished integration is not an excuse to disable approved UI.
 
-Test the user's task from start to finish. Give controls clear names and visible keyboard focus. Keep important actions available without hover. For forms, preserve entered values after a recoverable error, explain the fix near the field, and prevent unintended duplicate submissions. Check that the result is visible and that users can return to where they were without losing their place.
+Follow [safe verification](verification.md#safe-verification) for every interaction. Test the full task in an isolated demonstration. Give controls clear names and visible keyboard focus. Keep important actions available without hover. For forms, preserve entered values after a recoverable error, explain the fix near the field, and prevent unintended duplicate submissions. Check that the result is visible and that users can return to where they were without losing their place.
 
 Mark guide-only examples honestly. For [cross-app styling](branding.md#one-stylesheet-across-rewst-apps), verify that the intended viewer loads the shared rules. A CSS class alone does not provide another app’s component markup or behavior.
 

@@ -2,6 +2,15 @@
 
 After writes, verify what the change could affect. A small component edit does not require a whole-app audit.
 
+## Safe verification
+
+These limits apply to every check below, including preview, published pages and exports. Inspect handlers and bindings before navigating or interacting. Loading a page, opening a drawer, filtering, typing or dismissing a form can start a workflow or autosave.
+
+- Exercise a self-contained demo with fictional data and verified local handlers freely. A draft or preview can still be wired to real systems.
+- On connected apps default to source inspection, saved configuration and safe reads in the approved organization. Use an isolated local simulation for the rest. If the effect is unknown, skip the interaction. Report what remains unverified.
+- For each workflow run, live submission, autosave or external change, show the environment, organization, app, action, record, inputs and expected side effects. Get an explicit yes for that single execution immediately beforehand. Tool scopes, publish consent and blanket testing permission never cover it. If the outcome is uncertain, reconcile by safe readback before proposing any retry. A retry needs a new yes.
+- Test allowed and denied organization boundaries only with explicitly approved, isolated test organizations and fixtures. Never probe real customers. When missing, review the scope contract and report isolation as unexercised.
+
 ## Receipt and readback
 
 Read warnings, blocking diagnostics, preservation/provenance outcomes, unconfirmed fields, and repair guidance. Field names vary; flags such as `committed:true` or transport success alone are insufficient.
@@ -23,7 +32,7 @@ An advisory warning may leave the save intact; inspect its consequence. If a sug
 | Actually served | Intended revision/configuration observed at the real runtime URL |
 | Behavior verified | Requested interaction exercised there, including downstream effects |
 
-Report only observed states. Follow each setting's write semantics. An organization’s [App CSS](branding.md#one-stylesheet-across-rewst-apps) reaches eligible viewers on reload. A change to an app’s Use customer branding setting or a new stable CSS asset version requires that app to be published. Read back each independently. Do not publish just to fill this table. Unavailable checks remain unverified, neither passed nor automatically defective.
+Report only observed states. For App Styles read `stylesheetPublish.status` from `apps_get`. A value of `pending_app_publish` means the saved change needs an app publish. `live` indicates a manifest match. `unknown` remains unverified. Check actual appearance separately. Follow each setting's write semantics. An organization’s [App CSS](branding.md#one-stylesheet-across-rewst-apps) reaches eligible viewers on reload. A change to an app’s Use customer branding setting or a new stable CSS asset version requires that app to be published. Read back each independently. Do not publish just to fill this table. Unavailable checks remain unverified, neither passed nor automatically defective.
 
 ## Inspect visual quality
 
@@ -37,15 +46,15 @@ Use the same app route, visual state and representative widths before and after 
 
 ## Exercise affected behavior
 
-Use the actual served app, with matching viewports and normal-scale comparison to the reference:
+Apply [safe verification](#safe-verification) first. Use the served revision only for permitted checks at the same scale and viewport as the reference.
 
 | Changed area | Check |
 | --- | --- |
 | Visual/component | Composition, hierarchy, neighboring behavior; relevant themes and responsive states |
-| Drawer/modal/menu | Open, cancel and reopen, verify field values, save an authorized example and return. Escape closes the innermost open menu first. Check focus return, backdrop removal and underlying controls. |
+| Drawer/modal/menu | Check open, cancel, reopen and values where safe. Test saving in a local simulation by default. Escape closes the innermost open menu first. Check focus return, backdrop removal and underlying controls. |
 | Chart | Confirm the saved native option and served ECharts output. Hover or tap a value, test legend toggles and any drill-down, then check totals, theme switching and narrow widths. Apply and clear linked filters. Confirm the results change while the chart stays in view and keyboard focus stays on the control. Reload with dark mode selected and check labels and colors again after the data settles. For bound data, verify a refresh and empty state. |
 | Table/list | Correct identity after sort/filter/pagination/refresh; detail hydration, empty/error states |
-| Form/action | Validation, pending, real success/failure, external resource readback and refresh |
+| Form/action | Simulate validation, pending, success and failure locally. Read back real results only after an explicitly approved execution. |
 | Theme/branding | Light/dark, switching and persistence after refresh, logo/assets, real user/org values |
 | System pages | Affected real routes, configuration and enablement, preserved auth behavior with authorized access |
 | Navigation | Changed routes, back/forward and deep-link refresh |

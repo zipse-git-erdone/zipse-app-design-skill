@@ -1,6 +1,6 @@
 # Data, actions and organization scope
 
-Read when changing data bindings, integration/workflow use, or actions. Unchanged bindings do not need re-auditing for a visual edit.
+Read when changing data bindings, integration/workflow use, or actions. For a visual edit, preserve unchanged bindings. Inspect possible side effects before interacting, following [safe verification](verification.md#safe-verification).
 
 ## Inspect before wiring
 
@@ -47,7 +47,7 @@ Preserve an existing supported `data-chart-config` with its source, keys and pre
 
 For a data-only change, keep the existing card, chart or progress bar as the visual owner. Bind data through its existing value, series, labels or fill inputs. Preserve its markup, stylesheet, layout, renderer, units, scale, legend and interactions unless a proven data requirement needs an approved change. When the approved visual is drawn from sample values, use the same visual structure and update its data-dependent geometry. Show measured zero as zero. Keep missing data, an unverified denominator or unavailable history distinct from zero. If a value overflows or a chart cannot represent the result, surface the specific issue before changing the design.
 
-For each business metric, identify the source, customer scope, reporting period, unit and calculation. Seed only when needed, in an authorized test or demo target, with recognizable, repeatable fixtures and separate provenance. Keep those fixtures out of customer aggregates. A real connector can return demo records, so verify whether the underlying records are customer evidence, demo fixtures or reviewed manual inputs before labeling the result.
+For each business metric, identify the source, customer scope, reporting period, unit and calculation. Seed only when needed, with specific approval for that write to an isolated test target, with recognizable, repeatable fixtures and separate provenance. Keep those fixtures out of customer aggregates. A real connector can return demo records, so verify whether the underlying records are customer evidence, demo fixtures or reviewed manual inputs before labeling the result.
 
 ## Preserve demonstration behavior honestly
 
@@ -62,7 +62,7 @@ A shared portal uses the signed-in user's permitted organization through support
 | Change | Required scope work |
 | --- | --- |
 | Visual edit on unchanged bindings | Preserve existing scope and workflows; do not detach or rebuild them. |
-| New data/action attachment or changed org/record inputs | Verify the execution principal, target org, integration mapping and server authorization. Exercise allowed and denied/cross-org cases with authorized fixtures where available. |
+| New data/action attachment or changed org/record inputs | Verify the execution principal, target org, integration mapping and server authorization. Limit cross-organization tests to explicitly approved isolated test organizations and fixtures. Follow [safe verification](verification.md#safe-verification). |
 | Missing fixtures | Distinguish contract evidence from unexercised isolation checks. Name the missing fixture; do not probe unrelated customers or detach working workflows. |
 | Unknown or insufficient execution scope | Do not add the new attachment until scope is established. Report an evidenced isolation defect promptly; platform authorization repair requires separate scope. |
 
@@ -70,6 +70,6 @@ An owner-scoped workflow with broader access is unsuitable until the supported c
 
 ## Verify external mutations
 
-Inspect required fields and relationships; run mutations only within authorization. Provide validation, pending, success and error states. Keep credentials/secrets out of URLs, tool arguments, logs, screenshots and displayed results; use supported credential storage and inspect outputs before binding them.
+Inspect required fields and relationships. Follow [safe verification](verification.md#safe-verification) and require an explicit yes per execution, including retries. Provide validation, pending, success and error states. Keep credentials/secrets out of URLs, tool arguments, logs, screenshots and displayed results; use supported credential storage and inspect outputs before binding them.
 
 A toast or local row insertion is not external success. Read back the resulting resource through the supported path and verify the UI after refresh. After timeout or uncertain success, reconcile run/resource state before retrying to avoid duplicates. If safe reconciliation is unavailable, stop that mutation and report the blocker.

@@ -14,20 +14,20 @@ export function guidePackage({ source = readFileSync(template, 'utf8') } = {}) {
     return parts[1].split(end)[0]
   }
   const css = ['original','skin','frame'].map(id => between('<style id="' + id + '">', '</style>')).join('\n')
+  const iconLicense = readFileSync(new URL('../assets/LUCIDE-LICENSE.txt', import.meta.url), 'utf8')
   const fonts = '@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap");'
   const html = between('<body>', '<script type="text/plain" id="font-licenses">').trim()
   const scripts = Array.from(source.matchAll(/<script>([\s\S]*?)<\/script>/g), m => m[1])
-  if (scripts.length !== 3 || !scripts[1].includes('@license lucide')) throw Error('Check the guide scripts')
-  // The runtime owns styles and loads Lucide from External Libraries.
-  const actions = scripts[2].replace(/document\.getElementById\('save-css'\)\.onclick=[\s\S]*?\n\};/, '')
-    .replace('const library=lucide.icons;', "if (!window.lucide?.icons) { byID('count').textContent='Icon library unavailable. Check the app’s external libraries.'; return; } const library=window.lucide.icons;")
+  if (scripts.length !== 2 || !html.includes('id="zi-catalog"')) throw Error('Check the guide scripts and icon catalog')
+  // The offline CSS download depends on style elements absent from the hosted guide.
+  const actions = scripts[1].replace(/document\.getElementById\('save-css'\)\.onclick=[\s\S]*?\n\};/, '')
   const markup = html.replace(/<button id="save-css"[^>]*>[^<]*<\/button>/, '')
   if (markup.includes('id="save-css"') || actions.includes("'save-css'")) throw Error('Check offline export')
   const bodyHtml = markup + '\n<script>\n' + scripts[0] + '\n;\n' + actions + '\n</script>'
   return {
     appName: guideName,
     appDescription: 'Organization style guide and component library. Shared design reference for all apps.',
-    sharedStylesheetCss: fonts + '\n' + css,
+    sharedStylesheetCss: fonts + '\n' + css + '\n/* Lucide 0.562.0\n' + iconLicense + '*/',
     pages: [{ title: guideName, path: '/', bodyHtml }]
   }
 }

@@ -1,4 +1,4 @@
 interface:
   display_name: "Zipse App Design"
   short_description: "Find or create a shared Rewst guide, then design from it"
-  default_prompt: "Use $zipse-app-design to find or create our Rewst App Style Guide, show it to me, then reuse its working components and check the populated result."
+  default_prompt: "Use $zipse-app-design to find our Rewst App Style Guide or propose a new draft, then reuse its working components in my app."
