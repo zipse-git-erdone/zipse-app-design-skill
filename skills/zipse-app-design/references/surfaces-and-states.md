@@ -77,8 +77,25 @@ Inspect how the actual surface applies and persists theme and branding. Builder 
 
 ## System pages
 
-Design sign-in, email-code, 403, 404 and loading as one family. Loading may use a subdued skeleton of the real shell with inert controls and no unresolved personal data.
+Use the selected guide for components and the target app for layout. Inspect the app’s first screen, actual global header or sidebar, spacing and responsive behavior. Reuse the approved logo treatment, surfaces, type, fields, buttons, focus rings and loading examples. Check which styles actually reach each route, including signed-out views.
 
-Preserve platform-owned authentication fields, validation, handlers, state and credential handling. Style through supported frontend configuration; do not recreate auth HTML/scripts. Exercise relevant code-entry, validation, pending, failure and success states.
+| Page | Design for the visitor |
+| --- | --- |
+| Sign in | Identify the app and organization immediately. Put one clear sign-in action in a familiar panel. Preserve all configured access methods, validation and recovery paths. |
+| Email code | Keep the sign-in layout stable. Explain where the code goes, retain the account switch and leave room for errors and pending states. |
+| Access denied | Explain the access issue briefly and keep the platform’s account-switch action visible. Avoid revealing details of restricted resources. |
+| Page not found | Identify the app, explain that the page is unavailable and provide one safe way back to the verified app entry. |
+| Loading | Give a soft preview of the screen about to appear. Keep the status sharp, readable and announced once. |
 
-Where discovery shows MCP enable/disable and frontend authoring, use that split. A toggle is not a content editor; missing MCP editing tools do not imply a need for new APIs. If the chosen lane cannot author, state the capability gap and supported alternative without silently switching. Read back configuration and enablement separately, then verify the served routes.
+**Build the loading preview from empty geometry.** Recreate the shell silhouette, content width, heading position and major blocks at their real breakpoints. For a dashboard, match its metric grid, table rows and chart area. For a form, match its field groups. If one loader covers several destinations, show the shared shell and common structure. Keep the transition stable as the real UI replaces it.
+
+Use the guide’s low-contrast skeleton shapes. Apply a light blur to the whole background layer, including the header, side rail and footer. Keep the foreground status and indicator crisp. Give the decorative layer `aria-hidden="true"` and no controls, links or focus targets. Rewst can reject the HTML `inert` attribute. Respect reduced motion. Never place screenshots, real records or personal details behind a blur.
+
+**Check the full frame.** The editor may add the global shell outside the authored page. The visitor should see one soft silhouette, with no separate sharp header or working navigation. When needed, use a full-viewport loading root with its own opaque background. Scope it to this page and keep the app’s real navigation intact. Keep `data-app-shell` out of system-page markup. If Preview rejects an injected shell, compare the saved source with the canvas and report the preview limitation separately. Never claim that the served page works from the canvas alone.
+
+### External agent workflow for system pages
+
+1. Read the connected App Builder system-page documentation and `apps_get.systemPages`. Record each page’s path, stored draft, enabled state and published version. Check for existing customization before writing. Stock defaults can look different from the app.
+2. Edit existing drafts in place. Where supported, use `apps_add_page` with the exact reserved path and title returned by discovery for a missing page, then save the design through the supported page editor or `apps_update_page`. Keep draft creation separate from activation. **Enable can publish immediately.** Avoid reset or enable as a shortcut to editing. If a capability is unavailable, state the specific gap and the supported editor path.
+3. Use only allowed system-page blocks. Preserve one locked Sign-in box on sign-in, email code and access denied, and none on loading or page not found. Configure supported text, color, width and radius through the box. Leave credential fields, validation, access and session behavior to Rewst. Keep scripts, data sources, libraries, working navigation and private app content out of these pages.
+4. Read back the saved structure, styles and box count. Compare each draft with the guide and target at normal and phone widths in supported themes. Inspect the rendered logo fallback, native labels, hints, links, focus and long messages against their actual backgrounds. Check the transition from skeleton to page. Follow [safe verification](verification.md#safe-verification) for any sign-in, code delivery or sign-out. Publish or enable only with explicit authorization. Report what viewers still see, what was previewed and what remains unverified.

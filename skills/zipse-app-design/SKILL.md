@@ -1,6 +1,6 @@
 ---
 name: zipse-app-design
-description: Use for Rewst App Builder apps, design systems, component reuse, branding, imports and UI changes. Find the organization’s approved App Style Guide or propose a standalone draft. Verify the design without triggering real actions.
+description: Use for Rewst App Builder apps, design systems, component reuse, branding, imports, UI changes and system pages such as sign-in and loading. Find the organization’s approved App Style Guide or propose a standalone draft. Verify the design without triggering real actions.
 ---
 
 # Zipse App Design
@@ -53,13 +53,20 @@ For **dashboards and charts**, read [the component checklist](references/data-an
 - For a scoped edit, follow [the existing design](references/surfaces-and-states.md#establish-what-can-change). Preserve the product’s name, logo, colors, typography, voice and working flows unless the user requests a change. Borrow layout relationships without importing another brand. Keep necessary limits, safety notices and simulated outcomes explicit.
 - For a website reference, brand change or shared CSS, read [stylesheets and branding](references/branding.md). Extend [color and type roles](references/surfaces-and-states.md#color-relationships-and-typography) before introducing new ones. Check harmony across a populated screen separately from contrast. Keep status meanings consistent across themes.
 - Use the [approved icon family](references/style-guide.md#lucide-for-rewst) consistently, including navigation and status. Name icon-only controls. Check [dropdown insets](references/surfaces-and-states.md#dropdowns) with the longest label at phone width.
-- For [system pages](references/surfaces-and-states.md#system-pages), carry through the brand. Keep sign-in focused on access. Never show working app navigation or unresolved personal data in a sign-in or loading shell.
 
 ### Websites
 
 Follow the site's existing documentation structure and design system. Use a supplied copy of a company guide when relevant. Create a local preview only when appropriate to the requested deliverable.
 
 ## Rewst App Builder
+
+### System pages are part of the design
+
+For a new customer-facing app, a full reskin or a request like “do the system pages too,” read the [system page procedure](references/surfaces-and-states.md#system-pages). Check sign-in, email code, access denied, page not found and loading against the guide and the actual app. Draft the pages in scope. Preserve deliberate exceptions and leave unrelated pages alone on narrow edits.
+
+**Loading should look like the destination coming into focus.** Match the first screen with softly blurred, empty shapes behind a sharp loading cue. Include the global header, sidebar and footer in the silhouette wherever they appear. Check the entire viewport for a second, sharp navigation bar. Never blur real content. Keep authentication platform-owned. Report draft, enabled and live states separately.
+
+### Build and verify
 
 1. **Confirm the target.** Read current operating/task guidance for the chosen MCP or frontend lane. Confirm authenticated organization and target app before writing. If the lane is unstated, use the one implied by the request and state it. Reuse discovery unless the target, revision, or contradictory evidence changes.
 2. **Preserve the source.** Inspect the app and guide source, including open states and handler effects. Keep an untouched source/export or saved revision. Edit the intended target. A reference app used to build a guide stays unchanged. State any missing reference evidence.

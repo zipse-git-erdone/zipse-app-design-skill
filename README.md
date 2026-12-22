@@ -65,6 +65,12 @@ Expect two separate apps. The agent should reuse your existing guide and its bra
 
 Before building, the agent should identify the working examples it will reuse. After building, it should describe a specific comparison with your guide or tell you what it couldn’t inspect. For example, open a record with a long name. Can you still see its status, reach the next action and return to the same filtered list? The [design check](skills/zipse-app-design/SKILL.md#required-design-check) applies even when the colors and fonts already match.
 
+## Include system pages
+
+> $zipse-app-design Update the system pages in [app] for [organization] to match our guide. Make loading look like a soft preview of the app. Leave the changes in draft.
+
+For new customer-facing apps and full reskins, the skill checks sign-in, email code, access denied, page not found and loading. The [system page procedure](skills/zipse-app-design/references/surfaces-and-states.md#system-pages) keeps authentication in Rewst and builds the loading background from empty shapes. Only the loading cue stays sharp. Enabling a page can make it live immediately.
+
 ## Explore the guide
 
 Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, searchable Lucide icons, form controls, tables, dialogs and drawers.
