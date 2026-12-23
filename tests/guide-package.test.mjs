@@ -1,4 +1,3 @@
-import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -17,7 +16,7 @@ test('one independent App Builder home page without customer dependencies', () =
   assert.equal(pkg.appId, undefined)
   assert.equal(pkg.pages[0].pageId, undefined)
   assert.doesNotMatch(JSON.stringify(pkg), /localhost|127\.0\.0\.1|\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/i)
-  assert.doesNotMatch(page, /href="(?!#)|<script|<style|id="save-css"/)
+  assert.doesNotMatch(page, /href="(?!#|https:\/\/lucide\.dev\/icons\/")|<script|<style|id="save-css"/)
   assert.throws(() => guidePackage({ source: source.replace('<style id="skin">', '') }))
 })
 
@@ -59,12 +58,14 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
     assert.ok(pkg.sharedStylesheetCss.includes(value), value)
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
-  for (const hook of ['__ngPaintTokens','ng-drawer','zi-query','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
-  const encoded = page.match(/<div id="zi-catalog" hidden>([\s\S]+?)<\/div>/)[1]
-  const catalog = JSON.parse(gunzipSync(Buffer.from(encoded, 'base64')))
-  assert.ok(encoded.length < 120000)
-  assert.equal(Object.keys(catalog.names).length, 1908)
-  for (const index of Object.values(catalog.names)) assert.ok(catalog.shapes[index]?.length)
+  for (const hook of ['__ngPaintTokens','ng-drawer','kpi-icons','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
+  const icons = page.split('id="icons"')[1].split('</section>')[0]
+  const kpis = page.split('id="icons"')[0]
+  const symbols = markup => Array.from(markup.matchAll(/class="kpi (k-\w+)"><div class="ic">(<svg.*?<\/svg>)/g), m => m.slice(1))
+  assert.equal(symbols(icons).length, 4)
+  assert.deepEqual(symbols(icons), symbols(kpis))
+  assert.match(icons, /href="https:\/\/lucide\.dev\/icons\/"/)
+  assert.doesNotMatch(html, /zi-catalog|zi-query|DecompressionStream|Browse all Lucide/)
   assert.ok(pkg.sharedStylesheetCss.includes('Lucide Contributors'))
   assert.doesNotMatch(script, /\blucide\.(icons|createElement)/)
   assert.doesNotMatch(script, /save-css/)
