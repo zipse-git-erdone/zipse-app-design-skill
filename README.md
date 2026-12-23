@@ -73,9 +73,11 @@ For new customer-facing apps and full reskins, the skill checks sign-in, email c
 
 ## Explore the guide
 
-Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, the icon set, form controls, tables, dialogs and drawers.
+Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter pairs Poppins headings with Montserrat body text and IBM Plex Mono code. Explore the palette, icons, forms, tables, dialogs and drawers in both themes.
 
-Keep the layout and all 21 sections when changing brands. Apply your palette, type and approved assets across examples and states, including hover, focus, disabled, loading, errors and open drawers. Spacing, density and component behavior stay the same unless you or your design specifications call for changes. **Icons** names the approved set and links to [Lucide](https://lucide.dev/icons/) by default. The components show how to use it. Updating the skill leaves previously configured external libraries in existing guides unchanged.
+The starter uses Rewst indigo for primary actions, solid selected radios and table progress gradients. Selected filters and page numbers use a lighter touch. Deep teal accents support the primary color, amber highlights occasional details and green signals success.
+
+Keep the layout and all 21 sections when changing brands. Apply your palette, type and approved assets across examples and states, including hover, focus, disabled, loading, errors and open drawers. Spacing, density and component behavior stay the same unless you or your design specifications call for changes. **Icons** names the approved set and links to [Lucide](https://lucide.dev/icons/) by default. The components use inline SVGs, so the App Builder import skips the full icon catalog. Updating the skill leaves previously configured external libraries in existing guides unchanged.
 
 Open **Additional brand guidelines** under the color palette for brand-specific rules on voice, imagery and usage that go beyond the component examples.
 
@@ -105,6 +107,6 @@ The agent consults the guide each time you invoke the skill. To propagate styles
 
 ## Included assets
 
-The [guide template](skills/zipse-app-design/assets/preview.html) embeds its fonts and license notices. [Lucide notices](skills/zipse-app-design/assets/LUCIDE-LICENSE.txt) accompany the icon assets. The starting palette and typography follow the [Rewst style guide](https://styleguide.rewst.io/).
+The [guide template](skills/zipse-app-design/assets/preview.html) embeds its fonts and license notices. [Lucide notices](skills/zipse-app-design/assets/LUCIDE-LICENSE.txt) accompany the icon assets. The starter adapts colors and typography from the [Rewst style guide](https://styleguide.rewst.io/).
 
 App Builder renders native ECharts. Only the offline preview loads the bundled Apache ECharts 6.0.0 distribution ([license](skills/zipse-app-design/assets/echarts-6.0.0/LICENSE), [notice](skills/zipse-app-design/assets/echarts-6.0.0/NOTICE)).

@@ -27,7 +27,7 @@ test('the guide has a stable name and starts with the Rewst identity', () => {
   assert.match(page, /aria-current="page">App Style Guide</)
   const skin = source.split('<style id="skin">')[1].split('</style>')[0]
   assert.ok(pkg.sharedStylesheetCss.includes(skin))
-  for (const role of ['primary:#00bbb4', 'secondary:#f9a100', 'tertiary:#504384']) {
+  for (const role of ['primary:#504384', 'secondary:#f9a100', 'tertiary:#00746f']) {
     assert.ok(skin.includes('--app-color-' + role + ';'), role)
   }
   assert.ok(skin.includes('--sk-font-heading:"Poppins"'))
@@ -54,7 +54,7 @@ test('the full-width guide keeps the switch beside the jump links under the bann
 })
 
 test('the Rewst skin and interaction scripts survive packaging', () => {
-  for (const value of ['#00bbb4', '#f9a100', '#504384', 'Poppins', 'Montserrat', 'IBM Plex Mono']) {
+  for (const value of ['#00746f', '#f9a100', '#504384', 'Poppins', 'Montserrat', 'IBM Plex Mono']) {
     assert.ok(pkg.sharedStylesheetCss.includes(value), value)
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
