@@ -85,10 +85,6 @@ When a consumer exists, compare the guide and a real product screen in the same 
 
 ## Lucide for Rewst
 
-Treat **Iconography** as a key to the company’s symbols. Read it alongside the actual KPI cards. Reuse each symbol and accent for the same meaning in dashboards, navigation and details. Keep the number and label readable. Show changes and alerts with text and state treatments. A change in status should not change what the icon represents.
-
-The starter pairs support requests with a message bubble, security with a shield, licenses with a key and device compliance with a checked monitor. These are examples. During setup, replace them with the customer’s own mappings. Keep the samples, actual components and family link aligned. When a meaning is missing, check the approved family first, propose one consistent symbol and record it in the guide when authorized. Use the native picker or approved static SVG and verify the result in both themes. Preserve [license notices](../assets/LUCIDE-LICENSE.txt).
-
-Use a simple link to the approved family for discovery. The starter links to [Lucide](https://lucide.dev/icons/). Omit this link for private sets without a shareable reference. Keep only the symbols used by the guide. Do not embed a searchable catalog or add a separate icon app or page by default.
+Keep **Icons** to one line naming the approved icon set. Link the name to the family’s official site when available. The starter uses [Lucide](https://lucide.dev/icons/). Replace that name and link when branding changes. The actual components demonstrate size, color, placement and meaning. Reuse them directly. Skip separate samples, catalogs and icon scripts. Use native icons or approved static SVGs and preserve [license notices](../assets/LUCIDE-LICENSE.txt).
 
 Do not register a CDN library for icons by default. In published apps a remote library can broaden the entire frame’s permitted HTTPS and WebSocket connections. A file integrity hash does not narrow those permissions. Preserve existing library settings. Any migration or new dependency requires explicit approval, impact review and separate publication approval.

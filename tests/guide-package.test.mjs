@@ -58,12 +58,10 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
     assert.ok(pkg.sharedStylesheetCss.includes(value), value)
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
-  for (const hook of ['__ngPaintTokens','ng-drawer','kpi-icons','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
+  for (const hook of ['__ngPaintTokens','ng-drawer','icons','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
   const icons = page.split('id="icons"')[1].split('</section>')[0]
-  const kpis = page.split('id="icons"')[0]
-  const symbols = markup => Array.from(markup.matchAll(/class="kpi (k-\w+)"><div class="ic">(<svg.*?<\/svg>)/g), m => m.slice(1))
-  assert.equal(symbols(icons).length, 4)
-  assert.deepEqual(symbols(icons), symbols(kpis))
+  assert.match(icons, /Icon set/)
+  assert.doesNotMatch(icons, /<svg|<button|<input|class="kpi /)
   assert.match(icons, /href="https:\/\/lucide\.dev\/icons\/"/)
   assert.doesNotMatch(html, /zi-catalog|zi-query|DecompressionStream|Browse all Lucide/)
   assert.ok(pkg.sharedStylesheetCss.includes('Lucide Contributors'))

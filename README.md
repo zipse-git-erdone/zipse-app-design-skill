@@ -73,9 +73,9 @@ For new customer-facing apps and full reskins, the skill checks sign-in, email c
 
 ## Explore the guide
 
-Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, icon usage examples, form controls, tables, dialogs and drawers.
+Use the sticky bar under the banner to jump between 21 sections and switch between light and dark modes. The starter includes the Rewst palette, Poppins headings, Montserrat body text, IBM Plex Mono code, the icon set, form controls, tables, dialogs and drawers.
 
-Keep the layout and all 21 sections when changing brands. Apply your palette, type and approved assets across examples and states, including hover, focus, disabled, loading, errors and open drawers. Spacing, density and component behavior stay the same unless you or your design specifications call for changes. **Iconography** shows which symbols and accents belong to each KPI, plus sizing and placement examples. The guide uses local SVGs and links to [Lucide](https://lucide.dev/icons/) for additional choices. Replace the examples and link with your own icon conventions. Updating the skill leaves previously configured external libraries in existing guides unchanged.
+Keep the layout and all 21 sections when changing brands. Apply your palette, type and approved assets across examples and states, including hover, focus, disabled, loading, errors and open drawers. Spacing, density and component behavior stay the same unless you or your design specifications call for changes. **Icons** names the approved set and links to [Lucide](https://lucide.dev/icons/) by default. The components show how to use it. Updating the skill leaves previously configured external libraries in existing guides unchanged.
 
 Open **Additional brand guidelines** under the color palette for brand-specific rules on voice, imagery and usage that go beyond the component examples.
 

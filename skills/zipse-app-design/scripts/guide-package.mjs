@@ -18,7 +18,7 @@ export function guidePackage({ source = readFileSync(template, 'utf8') } = {}) {
   const fonts = '@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap");'
   const html = between('<body>', '<script type="text/plain" id="font-licenses">').trim()
   const scripts = Array.from(source.matchAll(/<script>([\s\S]*?)<\/script>/g), m => m[1])
-  if (scripts.length !== 2 || !html.includes('id="kpi-icons"')) throw Error('Check the guide scripts and KPI icon examples')
+  if (scripts.length !== 2 || !html.includes('id="icons"')) throw Error('Check the guide scripts and icon set')
   // The offline CSS download depends on style elements absent from the hosted guide.
   const actions = scripts[1].replace(/document\.getElementById\('save-css'\)\.onclick=[\s\S]*?\n\};/, '')
   const markup = html.replace(/<button id="save-css"[^>]*>[^<]*<\/button>/, '')
