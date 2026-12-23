@@ -77,6 +77,8 @@ Use the sticky bar under the banner to jump between 21 sections and switch betwe
 
 Keep the layout and all 21 sections when changing brands. Apply your palette, type and approved assets across examples and states, including hover, focus, disabled, loading, errors and open drawers. Spacing, density and component behavior stay the same unless you or your design specifications call for changes. The Rewst starter includes the full local Lucide 0.562.0 catalog with 1,908 searchable names including aliases. It needs no external icon script. Your own approved icon set can replace it. Updating the skill leaves previously configured external libraries in existing guides unchanged.
 
+Open **Additional brand guidelines** under the color palette for brand-specific rules on voice, imagery and usage that go beyond the component examples.
+
 In **Data tables**, try the searchable client roster, compare it with its loading state and inspect the long-text and permissions tables. The starter keeps data rows neutral and uses color to draw attention to meaningful differences. Updating the skill leaves existing guide apps unchanged.
 
 Open a drawer to see how the header, content, scrolling and controls work together. The example data and actions are simulated. Your app supplies its own content and permissions.

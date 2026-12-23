@@ -23,7 +23,25 @@ export function guidePackage({ source = readFileSync(template, 'utf8') } = {}) {
   const actions = scripts[1].replace(/document\.getElementById\('save-css'\)\.onclick=[\s\S]*?\n\};/, '')
   const markup = html.replace(/<button id="save-css"[^>]*>[^<]*<\/button>/, '')
   if (markup.includes('id="save-css"') || actions.includes("'save-css'")) throw Error('Check offline export')
-  const bodyHtml = markup + '\n<script>\n' + scripts[0] + '\n;\n' + actions + '\n</script>'
+  // The editor can start the page script before it mounts the final controls.
+  const bodyHtml = markup + `
+<script>
+;(function startGuide(){
+  const ready = () => document.getElementById('copy-request') && document.getElementById('ng-drawer-open');
+  if (ready()) return initialize();
+  const observer = new MutationObserver(() => {
+    if (!ready()) return;
+    observer.disconnect();
+    initialize();
+  });
+  observer.observe(document.body, { childList:true, subtree:true });
+  function initialize(){
+${scripts[0]}
+;
+${actions}
+  }
+})();
+</script>`
   return {
     appName: guideName,
     appDescription: 'Organization style guide and component library. Shared design reference for all apps.',

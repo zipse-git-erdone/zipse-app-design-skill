@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -59,7 +60,9 @@ test('the Rewst skin and interaction scripts survive packaging', () => {
   }
   assert.ok(script.includes(source.split('<script>')[1].split('</script>')[0]))
   for (const hook of ['__ngPaintTokens','ng-drawer','zi-query','change-brand','data-guide-theme']) assert.ok(html.includes(hook), hook)
-  const catalog = JSON.parse(page.match(/<div id="zi-catalog" hidden>([\s\S]+?)<\/div>/)[1])
+  const encoded = page.match(/<div id="zi-catalog" hidden>([\s\S]+?)<\/div>/)[1]
+  const catalog = JSON.parse(gunzipSync(Buffer.from(encoded, 'base64')))
+  assert.ok(encoded.length < 120000)
   assert.equal(Object.keys(catalog.names).length, 1908)
   for (const index of Object.values(catalog.names)) assert.ok(catalog.shapes[index]?.length)
   assert.ok(pkg.sharedStylesheetCss.includes('Lucide Contributors'))

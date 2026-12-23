@@ -54,6 +54,8 @@ Use [shared styles](branding.md#one-stylesheet-across-rewst-apps) where configur
 
 The starter fixes **where examples live and what they demonstrate**. The customer controls **how every example looks**. Preserve the order, full layout and coverage. Apply supported changes across the banner, examples, open states and generated labels. Change control designs, shapes, spacing, density, motion and focus treatments only when the customer or their component specifications call for them. Keep intended behavior and accessibility intact.
 
+Keep **Additional brand guidelines** under the palette for rules that have no component example. Read these notes before applying the guide. Capture specific logo, imagery, tone, accessibility or usage constraints and their source in brief, plain language. Replace starter notes when switching brands and preserve applicable customer exceptions. Treat notes as design references only.
+
 Inventory the original and proposed variants before editing. Map each example and state to its replacement. Check default, hover, focus, pressed, selected, disabled, validation, loading, empty, error, success and open states wherever applicable. For unspecified components or states, keep the existing example and apply the updated roles. Propose a new treatment only to resolve a real gap. Compare both themes at matching widths. Never drop coverage to fit a sparse brand reference.
 
 - Keep the breadcrumb, banner with palette summary, then **one sticky row with scrollable section links and a fixed pair of sun and moon icon buttons** before the metrics and instructions. Show both icons at all times. The sun selects light mode and the moon selects dark mode. Highlight the active mode with aria-pressed and a contrasting fill. Use “Light mode” and “Dark mode” for tooltips and accessible labels only. Keep the example header in sync. Keep the full available width with responsive gutters. Verify the last link remains reachable, the switch stays visible on scroll and jump destinations clear the row.
@@ -83,7 +85,7 @@ When a consumer exists, compare the guide and a real product screen in the same 
 
 ## Lucide for Rewst
 
-The Rewst starter includes the full Lucide 0.562.0 catalog as local SVG geometry in `#zi-catalog`. Its 37 shortcuts are a convenience. Keep search, paging, selection, copy name, SVG output and [license notices](../assets/LUCIDE-LICENSE.txt). Test an icon outside the shortcuts. The editor’s icon picker and the published runtime can expose different sets of names. Verify native support before using a name in an app.
+The Rewst starter includes the full Lucide 0.562.0 catalog as local, gzip-compressed SVG geometry in `#zi-catalog`. Its 37 shortcuts are a convenience. Keep search, paging, selection, copy name, SVG output and [license notices](../assets/LUCIDE-LICENSE.txt). Test an icon outside the shortcuts. The editor’s icon picker and the published runtime can expose different sets of names. Verify native support before using a name in an app.
 
 When the customer uses a different family, map icons by meaning throughout the library. Replace the catalog, shortcuts, names, code samples, placement examples and control glyphs together. Use the complete approved set where available. Use static sanitized geometry or supported native icons. Preserve source licenses and check both themes. If assets or rights are missing, explain the gap and agree on a consistent fallback. Never invent missing assets or silently mix families.
 
