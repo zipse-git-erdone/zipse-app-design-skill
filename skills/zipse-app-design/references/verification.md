@@ -36,6 +36,8 @@ Report only observed states. For App Styles read `stylesheetPublish.status` from
 
 ## Inspect visual quality
 
+For App Builder layout changes, inspect the editor canvas, populated Runtime Preview and the launched revision separately where safely available. Check the actual editor width and a desktop width. Wait for bound rows before judging alignment. If a table collapses into one column or the views disagree, compare saved page CSS, root classes, component tree and preview markup with the intended structure. Check the winning layout rules, including inherited sidebar grids. Report the affected view and any unavailable checks. Never publish just to verify a draft.
+
 For new or extended visual patterns, inspect a representative populated render before spreading the pattern. A preview can establish early appearance evidence; final verification still uses the affected served surface. Compare with the chosen reference and neighboring unchanged components at normal size: does the intended reading order hold, do accents and status fills support it, do old and new elements belong together, and is typography legible and consistent? Check relevant states, narrow layouts, and supported themes in proportion to the change. Fix the specific mismatch and inspect again.
 
 A screenshot counts as appearance evidence only when actually viewed and judged. Use measurements for legibility and visual inspection for composition and harmony. If the render differs, compare the original, saved styles, and served result in the same state. Check which rule wins and which font actually loaded. If visual inspection is unavailable, report appearance as unverified.

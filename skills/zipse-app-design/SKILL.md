@@ -49,6 +49,7 @@ For **dashboards and charts**, read [the component checklist](references/data-an
 
 ## Design and interaction
 
+- **A brand change starts with the same populated component.** Apply the supplied colors, type and assets to their intended roles. Keep layout, density, alignment, dividers, states and behavior unless the brief or an explicit component spec changes them. Compare the same rows or record before and after at normal size. Fix unintended differences before reusing the result.
 - For new screens and extensions, read [visual hierarchy and use of space](references/surfaces-and-states.md#visual-hierarchy-and-use-of-space) and [visual verification](references/verification.md#inspect-visual-quality). Group related work, reveal details on selection and preserve context on return. Keep keyboard access and important actions available without hover.
 - For a scoped edit, follow [the existing design](references/surfaces-and-states.md#establish-what-can-change). Preserve the product’s name, logo, colors, typography, voice and working flows unless the user requests a change. Borrow layout relationships without importing another brand. Keep necessary limits, safety notices and simulated outcomes explicit.
 - For a website reference, brand change or shared CSS, read [stylesheets and branding](references/branding.md). Extend [color and type roles](references/surfaces-and-states.md#color-relationships-and-typography) before introducing new ones. Check harmony across a populated screen separately from contrast. Keep status meanings consistent across themes.
